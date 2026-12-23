@@ -7,20 +7,18 @@
   <title>GERAI KDKMP KARANGLO</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 20px;
+      padding: 18px;
       font-family: Arial, sans-serif;
       background: #f1f5f9;
       color: #1e293b;
     }
 
     .container {
-      max-width: 650px;
+      max-width: 750px;
       margin: auto;
     }
 
@@ -30,11 +28,7 @@
       padding: 24px 16px;
       text-align: center;
       border-radius: 12px;
-      margin-bottom: 20px;
-    }
-
-    .header h2 {
-      margin: 0 0 8px;
+      margin-bottom: 18px;
     }
 
     .menu {
@@ -43,55 +37,164 @@
       gap: 12px;
     }
 
-    .menu button {
-      padding: 22px 10px;
-      border: none;
+    button {
+      padding: 20px 8px;
+      border: 0;
       border-radius: 10px;
       background: white;
       color: #166534;
-      font-size: 15px;
       font-weight: bold;
-      box-shadow: 0 2px 6px #00000012;
+      font-size: 14px;
       cursor: pointer;
     }
 
-    .menu button:active {
-      background: #dcfce7;
+    button:active { background: #dcfce7; }
+
+    .panel {
+      background: white;
+      padding: 16px;
+      margin-top: 18px;
+      border-radius: 10px;
+      overflow-x: auto;
     }
 
-    .catatan {
-      margin-top: 20px;
-      padding: 14px;
-      background: white;
-      border-radius: 10px;
+    table {
+      width: 100%;
+      border-collapse: collapse;
       font-size: 13px;
+    }
+
+    th, td {
+      padding: 9px 5px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    th:last-child, td:last-child {
+      text-align: right;
+    }
+
+    .status {
+      margin-top: 12px;
       color: #64748b;
-      text-align: center;
+      font-size: 13px;
     }
   </style>
 </head>
 
 <body>
-  <div class="container">
+<div class="container">
 
-    <div class="header">
-      <h2>GERAI KDKMP KARANGLO</h2>
-      <div>Dashboard Pengelolaan Toko</div>
-    </div>
-
-    <div class="menu">
-      <button>BARANG MASUK</button>
-      <button>BARANG KELUAR</button>
-      <button>PENJUALAN</button>
-      <button>TRANSAKSI</button>
-      <button>STOK BARANG</button>
-      <button>LAPORAN</button>
-    </div>
-
-    <div class="catatan">
-      Dashboard baru sedang dalam tahap pengembangan.
-    </div>
-
+  <div class="header">
+    <h2>GERAI KDKMP KARANGLO</h2>
+    <div>Dashboard Pengelolaan Toko</div>
   </div>
+
+  <div class="menu">
+    <button onclick="bukaBarang()">BARANG MASUK</button>
+    <button onclick="bukaBarang()">BARANG KELUAR</button>
+    <button>PENJUALAN</button>
+    <button>TRANSAKSI</button>
+    <button onclick="bukaBarang()">STOK BARANG</button>
+    <button>LAPORAN</button>
+  </div>
+
+  <div class="panel">
+    <h3>DAFTAR BARANG</h3>
+    <div id="status" class="status">
+      Menunggu data...
+    </div>
+    <div id="hasil"></div>
+  </div>
+
+</div>
+
+<script>
+const URL_WEB_APP_ANDA =
+  https://script.google.com/macros/s/AKfycbxDfX8dHme59o0AO7G959dL_pHMDeygdQ8YIMc6HEeKhU8nUfPOFkUKIW5eam3YnSZQ/exec;
+
+function bukaBarang() {
+  ambilBarang();
+}
+
+function ambilBarang() {
+  document.getElementById("status").textContent =
+    "Sedang mengambil data barang...";
+
+  const callback =
+    "terimaDataBarang";
+
+  const script = document.createElement("script");
+
+  script.src =
+    https://script.google.com/macros/s/AKfycbxDfX8dHme59o0AO7G959dL_pHMDeygdQ8YIMc6HEeKhU8nUfPOFkUKIW5eam3YnSZQ/exec +
+    "?aksi=daftarBarang&callback=" + callback +
+    "&waktu=" + Date.now();
+
+  script.onerror = function() {
+    document.getElementById("status").textContent =
+      "Gagal mengambil data barang.";
+    script.remove();
+  };
+
+  document.body.appendChild(script);
+  setTimeout(() => script.remove(), 15000);
+}
+
+function terimaDataBarang(data) {
+  const hasil = document.getElementById("hasil");
+  const status = document.getElementById("status");
+
+  if (!Array.isArray(data)) {
+    status.textContent = "Format data tidak sesuai.";
+    return;
+  }
+
+  status.textContent =
+    "Berhasil mengambil " + data.length + " jenis barang.";
+
+  let html = `
+    <table>
+      <thead>
+        <tr>
+          <th>Kode</th>
+          <th>Nama Barang</th>
+          <th>Satuan</th>
+          <th>Harga</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+
+  data.forEach(item => {
+    html += `
+      <tr>
+        <td>${aman(item.kode)}</td>
+        <td>${aman(item.nama)}</td>
+        <td>${aman(item.satuan)}</td>
+        <td>Rp ${Number(item.hargaJual).toLocaleString("id-ID")}</td>
+      </tr>
+    `;
+  });
+
+  html += "</tbody></table>";
+  hasil.innerHTML = html;
+}
+
+function aman(teks) {
+  return String(teks).replace(/[&<>"']/g, function(huruf) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[huruf];
+  });
+}
+
+ambilBarang();
+</script>
+
 </body>
 </html>
