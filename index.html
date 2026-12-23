@@ -196,24 +196,24 @@ function terimaDataBarang(data) {
         <td>${Number(item.stokAwal).toLocaleString("id-ID")}</td>
         <td>${Number(item.stokMinimum).toLocaleString("id-ID")}</td>
         <td style="
-  background-color:${
-    Number(item.stok) <= 0
-      ? '#f8d7da'
-      : Number(item.stok) <= Number(item.stokMinimum)
-        ? '#fff3cd'
-        : '#d1e7dd'
-  };
-  color:${
-    Number(item.stok) <= 0
-      ? '#842029'
-      : Number(item.stok) <= Number(item.stokMinimum)
-        ? '#664d03'
-        : '#0f5132'
-  };
-  font-weight:bold;
-">
-  ${Number(item.stok).toLocaleString("id-ID")}
-</td>
+          background-color:${
+            Number(item.stok) <= 0
+              ? '#f8d7da'
+              : Number(item.stok) <= Number(item.stokMinimum)
+              ? '#fff3cd'
+              : '#d1e7dd'
+          };
+          color:${
+             Number(item.stok) <= 0
+               ? '#842029'
+               : Number(item.stok) <= Number(item.stokMinimum)
+               ? '#664d03'
+               : '#0f5132'
+         };
+          font-weight:bold;
+      ">
+        ${Number(item.stok).toLocaleString("id-ID")}
+      </td>
         <td>${aman(item.status)}</td>
       </tr>
     `;
