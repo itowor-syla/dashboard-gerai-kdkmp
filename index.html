@@ -211,11 +211,15 @@ function terimaDataBarang(data) {
     const baris = hasil.querySelectorAll("tbody tr");
 
     baris.forEach(tr => {
-      const namaBarang =
-        tr.cells[1].textContent.toLowerCase();
+      const kodeBarang =
+  tr.cells[0].textContent.toLowerCase();
 
-      tr.style.display =
-        namaBarang.includes(kata) ? "" : "none";
+const namaBarang =
+  tr.cells[1].textContent.toLowerCase();
+
+tr.style.display =
+  (kodeBarang.includes(kata) ||
+   namaBarang.includes(kata)) ? "" : "none";
     });
   });
 }
