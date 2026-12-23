@@ -195,6 +195,7 @@ function terimaDataBarang(data) {
         <td>Rp ${Number(item.hargaJual).toLocaleString("id-ID")}</td>
         <td>${Number(item.stokAwal).toLocaleString("id-ID")}</td>
         <td>${Number(item.stokMinimum).toLocaleString("id-ID")}</td>
+        
         <td style="background-color: transparent !important; color:${
           Number(item.stok) <= 0
             ? '#dc3545'
@@ -213,10 +214,10 @@ function terimaDataBarang(data) {
           };
           font-weight:bold;
         ">
-       ${Number(item.stok).toLocaleString("id-ID")}
+          ${Number(item.stok).toLocaleString("id-ID")}
         </td>
 
-        ${Number(item.stok).toLocaleString("id-ID")}
+           ${Number(item.stok).toLocaleString("id-ID")}
       </td>
         <td>${aman(item.status)}</td>
       </tr>
