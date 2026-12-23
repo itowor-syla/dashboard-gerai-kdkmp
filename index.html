@@ -161,7 +161,11 @@ function terimaDataBarang(data) {
           <th>Kode</th>
           <th>Nama Barang</th>
           <th>Satuan</th>
-          <th>Harga</th>
+          <th>Harga Jual</th>
+          <th>Stok Awal</th>
+          <th>Stok Minimum</th>
+          <th>Stok Saat Ini</th>
+          <th>Status</th>
         </tr>
       </thead>
       <tbody>
@@ -174,6 +178,10 @@ function terimaDataBarang(data) {
         <td>${aman(item.nama)}</td>
         <td>${aman(item.satuan)}</td>
         <td>Rp ${Number(item.hargaJual).toLocaleString("id-ID")}</td>
+        <td>${Number(item.stokAwal).toLocaleString("id-ID")}</td>
+        <td>${Number(item.stokMinimum).toLocaleString("id-ID")}</td>
+        <td>${Number(item.stok).toLocaleString("id-ID")}</td>
+        <td>${aman(item.status)}</td>
       </tr>
     `;
   });
@@ -181,7 +189,7 @@ function terimaDataBarang(data) {
   html += "</tbody></table>";
   hasil.innerHTML = html;
 }
-
+  
 function aman(teks) {
   return String(teks).replace(/[&<>"']/g, function(huruf) {
     return {
