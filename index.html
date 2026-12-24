@@ -154,6 +154,22 @@ function terimaDataBarang(data) {
   status.textContent =
     "Berhasil mengambil " + data.length + " jenis barang.";
 
+  const daftar = [...data].sort((a, b) => {
+    const stokA = Number(a.stok);
+    const minA = Number(a.stokMinimum);
+    const stokB = Number(b.stok);
+    const minB = Number(b.stokMinimum);
+
+    function tingkat(stok, minimum) {
+      if (stok <= 0) return 1;
+      if (stok < minimum) return 2;
+      if (stok === minimum) return 3;
+      return 4;
+    }
+
+    return tingkat(stokA, minA) - tingkat(stokB, minB);
+  });
+
   let html = `
     <input
       type="text"
@@ -186,20 +202,23 @@ function terimaDataBarang(data) {
       <tbody>
   `;
 
-  data.forEach(item => {
+  daftar.forEach(item => {
     const stok = Number(item.stok);
     const minimum = Number(item.stokMinimum);
+    const kritis = stok <= minimum;
 
-    let warna = "#198754";
+    const warna = stok <= 0
+      ? "#dc3545"
+      : stok <= minimum
+        ? "#dc3545"
+        : "#198754";
 
-    if (stok <= 0) {
-      warna = "#dc3545";
-    } else if (stok <= minimum) {
-      warna = "#d99b00";
-    }
+    const gayaBaris = kritis
+      ? 'style="color:#dc3545; font-weight:bold;"'
+      : "";
 
     html += `
-      <tr>
+      <tr ${gayaBaris}>
         <td>${aman(item.kode)}</td>
         <td>${aman(item.nama)}</td>
         <td>${aman(item.satuan)}</td>
@@ -240,7 +259,7 @@ function terimaDataBarang(data) {
     });
   });
 }
-
+  
 function aman(teks) {
   return String(teks).replace(/[&<>"']/g, function(huruf) {
     return {
