@@ -158,7 +158,7 @@ function terimaDataBarang(data) {
     <input
       type="text"
       id="cariBarang"
-      placeholder="Cari nama barang..."
+      placeholder="Cari nama atau kode barang..."
       style="
         width:100%;
         padding:12px;
@@ -187,6 +187,17 @@ function terimaDataBarang(data) {
   `;
 
   data.forEach(item => {
+    const stok = Number(item.stok);
+    const minimum = Number(item.stokMinimum);
+
+    let warna = "#198754";
+
+    if (stok <= 0) {
+      warna = "#dc3545";
+    } else if (stok <= minimum) {
+      warna = "#d99b00";
+    }
+
     html += `
       <tr>
         <td>${aman(item.kode)}</td>
@@ -194,37 +205,22 @@ function terimaDataBarang(data) {
         <td>${aman(item.satuan)}</td>
         <td>Rp ${Number(item.hargaJual).toLocaleString("id-ID")}</td>
         <td>${Number(item.stokAwal).toLocaleString("id-ID")}</td>
-        <td>${Number(item.stokMinimum).toLocaleString("id-ID")}</td>
-        
-        <td style="background-color: transparent !important; color:${
-          Number(item.stok) <= 0
-            ? '#dc3545'
-            : Number(item.stok) <= Number(item.stokMinimum)
-              ? '#d99b00'
-              : '#198754'
-        }; font-weight:bold;">
-          ${Number(item.stok).toLocaleString("id-ID")}
+        <td>${minimum.toLocaleString("id-ID")}</td>
+        <td>
+          <span style="color:${warna}; font-weight:bold;">
+            ${stok.toLocaleString("id-ID")}
+          </span>
         </td>
-        
-            Number(item.stok) <= 0
-              ? '#dc3545'
-              : Number(item.stok) <= Number(item.stokMinimum)
-                ? '#d99b00'
-                : '#198754'
-          };
-          font-weight:bold;
-        ">
-          ${Number(item.stok).toLocaleString("id-ID")}
-        </td>
-
-           ${Number(item.stok).toLocaleString("id-ID")}
-      </td>
         <td>${aman(item.status)}</td>
       </tr>
     `;
   });
 
-  html += "</tbody></table>";
+  html += `
+      </tbody>
+    </table>
+  `;
+
   hasil.innerHTML = html;
 
   const pencarian = document.getElementById("cariBarang");
@@ -234,15 +230,13 @@ function terimaDataBarang(data) {
     const baris = hasil.querySelectorAll("tbody tr");
 
     baris.forEach(tr => {
-      const kodeBarang =
-  tr.cells[0].textContent.toLowerCase();
+      const kode = tr.cells[0].textContent.toLowerCase();
+      const nama = tr.cells[1].textContent.toLowerCase();
 
-const namaBarang =
-  tr.cells[1].textContent.toLowerCase();
-
-tr.style.display =
-  (kodeBarang.includes(kata) ||
-   namaBarang.includes(kata)) ? "" : "none";
+      tr.style.display =
+        kode.includes(kata) || nama.includes(kata)
+          ? ""
+          : "none";
     });
   });
 }
