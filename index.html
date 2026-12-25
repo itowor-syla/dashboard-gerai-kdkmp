@@ -652,6 +652,92 @@ function bukaFormPergerakan(jenis) {
   });
 }
 
+  
+// ======================================
+// MEMBUKA MANAJEMEN BARANG
+// ======================================
+function bukaManajemenBarang() {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+  const nama = sessionStorage.getItem("GERAI_NAMA");
+
+  if (!token || !nama) {
+    alert("Silakan login terlebih dahulu.");
+    tampilkanLogin();
+    return;
+  }
+
+  if (nama.trim().toUpperCase() !== "ANISSA") {
+    alert("Menu ini hanya dapat digunakan oleh ANISSA.");
+    return;
+  }
+
+  document.getElementById("panelPergerakan").style.display =
+    "none";
+
+  document.getElementById("panelManajemenBarang").style.display =
+    "block";
+
+  isiPilihanBarangUbahHarga();
+
+  document.getElementById("pesanManajemenBarang").textContent =
+    "";
+
+  document.getElementById("panelManajemenBarang").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+
+// ======================================
+// MENUTUP MANAJEMEN BARANG
+// ======================================
+function tutupManajemenBarang() {
+  document.getElementById("panelManajemenBarang").style.display =
+    "none";
+}
+
+
+// ======================================
+// DAFTAR NAMA BARANG UNTUK UBAH HARGA
+// ======================================
+function isiPilihanBarangUbahHarga() {
+  const daftar = document.getElementById(
+    "pilihanBarangUbahHarga"
+  );
+
+  daftar.innerHTML = "";
+
+  daftarBarangTersedia.forEach(function(barang) {
+    const opsi = document.createElement("option");
+    opsi.value = barang.nama || "";
+    daftar.appendChild(opsi);
+  });
+}
+
+
+// ======================================
+// MEMILIH BARANG UNTUK UBAH HARGA
+// ======================================
+function pilihBarangUbahHarga() {
+  const nama = document.getElementById(
+    "namaBarangUbahHarga"
+  ).value.trim().toLowerCase();
+
+  const barang = daftarBarangTersedia.find(function(b) {
+    return String(b.nama || "").trim().toLowerCase() === nama;
+  });
+
+  document.getElementById("kodeBarangUbahHarga").value =
+    barang ? barang.kode : "";
+
+  document.getElementById("hargaLamaBarang").value =
+    barang
+      ? "Rp " + Number(barang.hargaJual).toLocaleString("id-ID")
+      : "";
+
+  document.getElementById("hargaBaruBarang").value = "";
+}
+
 // ==================================================
 // SIMPAN BARANG MASUK / KELUAR
 // ==================================================
