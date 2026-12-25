@@ -738,6 +738,120 @@ function pilihBarangUbahHarga() {
   document.getElementById("hargaBaruBarang").value = "";
 }
 
+
+// ======================================
+// SIMPAN BARANG BARU
+// ======================================
+async function simpanBarangBaru() {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+  const namaPetugas = sessionStorage.getItem("GERAI_NAMA");
+  const pesan = document.getElementById("pesanManajemenBarang");
+
+  if (!token || !namaPetugas ||
+      namaPetugas.trim().toUpperCase() !== "ANISSA") {
+    alert("Hanya ANISSA yang boleh menambahkan barang.");
+    return;
+  }
+
+  const data = {
+    kode: document.getElementById("kodeBarangBaru").value.trim(),
+    nama: document.getElementById("namaBarangBaru").value.trim(),
+    satuan: document.getElementById("satuanBarangBaru").value.trim(),
+    hargaJual: document.getElementById("hargaBarangBaru").value,
+    stokAwal: document.getElementById("stokAwalBarangBaru").value,
+    stokMinimum: document.getElementById("stokMinimumBarangBaru").value,
+    status: document.getElementById("statusBarangBaru").value.trim()
+  };
+
+  if (
+    !data.kode || !data.nama || !data.satuan ||
+    data.hargaJual === "" || data.stokAwal === "" ||
+    data.stokMinimum === "" || !data.status
+  ) {
+    pesan.textContent = "Semua kolom wajib diisi.";
+    return;
+  }
+
+  try {
+    pesan.textContent = "Menyimpan barang baru...";
+
+    const hasil = await panggilWorker({
+      action: "TAMBAH_BARANG",
+      token: token,
+      data: data
+    });
+
+    if (!hasil.berhasil) {
+      throw new Error(hasil.pesan || "Gagal menyimpan barang.");
+    }
+
+    alert(hasil.pesan);
+
+    // Muat ulang agar daftar barang ikut diperbarui
+    location.reload();
+
+  } catch (err) {
+    pesan.textContent = "Gagal: " + err.message;
+  }
+}
+
+// ======================================
+// SIMPAN PERUBAHAN HARGA
+// ======================================
+async function simpanPerubahanHarga() {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+  const namaPetugas = sessionStorage.getItem("GERAI_NAMA");
+
+  const pesan = document.getElementById("pesanManajemenBarang");
+  const kode = document.getElementById("kodeBarangUbahHarga").value.trim();
+  const hargaBaru = document.getElementById("hargaBaruBarang").value;
+
+  if (!token || !namaPetugas ||
+      namaPetugas.trim().toUpperCase() !== "ANISSA") {
+    alert("Hanya ANISSA yang boleh mengubah harga.");
+    return;
+  }
+
+  if (!kode) {
+    pesan.textContent = "Silakan pilih barang terlebih dahulu.";
+    return;
+  }
+
+  if (hargaBaru === "" ||
+      !Number.isFinite(Number(hargaBaru)) ||
+      Number(hargaBaru) < 0) {
+    pesan.textContent = "Masukkan harga baru yang valid.";
+    return;
+  }
+
+  if (!confirm("Apakah harga barang akan diperbarui?")) {
+    return;
+  }
+
+  try {
+    pesan.textContent = "Menyimpan perubahan harga...";
+
+    const hasil = await panggilWorker({
+      action: "UBAH_HARGA",
+      token: token,
+      kode: kode,
+      hargaBaru: hargaBaru
+    });
+
+    if (!hasil.berhasil) {
+      throw new Error(hasil.pesan || "Gagal mengubah harga.");
+    }
+
+    alert(hasil.pesan);
+
+    // Muat ulang agar harga terbaru ditampilkan
+    location.reload();
+
+  } catch (err) {
+    pesan.textContent = "Gagal: " + err.message;
+  }
+}
+
 // ==================================================
 // SIMPAN BARANG MASUK / KELUAR
 // ==================================================
