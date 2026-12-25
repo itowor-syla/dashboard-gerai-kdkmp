@@ -522,6 +522,10 @@ function bukaFormPergerakan(jenis) {
   }
 
   jenisPergerakanAktif = jenis;
+  isiPilihanNamaBarang();
+
+  document.getElementById("namaBarangPergerakan").value = "";
+  document.getElementById("kodePergerakan").value = "";
 
   document.getElementById("panelPergerakan").style.display =
     "block";
@@ -536,7 +540,6 @@ function bukaFormPergerakan(jenis) {
     aman(sessionStorage.getItem("GERAI_NAMA")) +
     '</strong>';
 
-  document.getElementById("kodePergerakan").value = "";
   document.getElementById("jumlahPergerakan").value = "";
   document.getElementById("keteranganPergerakan").value = "";
 
