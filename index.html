@@ -481,6 +481,7 @@ function hapusSesiLokal() {
 // FORM BARANG MASUK DAN KELUAR
 // ==================================================
 
+
 function isiPilihanNamaBarang() {
   const daftar = document.getElementById("pilihanNamaBarang");
 
@@ -488,7 +489,7 @@ function isiPilihanNamaBarang() {
 
   daftarBarangTersedia.forEach(function(barang) {
     const opsi = document.createElement("option");
-    opsi.value = barang[1];
+    opsi.value = barang.nama || "";
     daftar.appendChild(opsi);
   });
 }
@@ -496,15 +497,14 @@ function isiPilihanNamaBarang() {
 function pilihNamaBarangPergerakan() {
   const nama = document
     .getElementById("namaBarangPergerakan")
-    .value.trim()
-    .toLowerCase();
+    .value.trim().toLowerCase();
 
   const barang = daftarBarangTersedia.find(function(b) {
-    return String(b[1]).trim().toLowerCase() === nama;
+    return String(b.nama || "").trim().toLowerCase() === nama;
   });
 
   document.getElementById("kodePergerakan").value =
-    barang ? barang[0] : "";
+    barang ? barang.kode : "";
 }
 
 function bukaFormPergerakan(jenis) {
@@ -520,8 +520,7 @@ function bukaFormPergerakan(jenis) {
   isiPilihanNamaBarang();
 
   document.getElementById("namaBarangPergerakan").value = "";
-  document.getElementById("kodePergerakan").value = "";
-
+  
   document.getElementById("panelPergerakan").style.display =
     "block";
 
