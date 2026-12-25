@@ -416,6 +416,9 @@ function perbaruiTampilanLogin() {
   const tombolLogin = document.getElementById("tombolLogin");
   const tombolLogout = document.getElementById("tombolLogout");
 
+  const tombolManajemenBarang =
+    document.getElementById("tombolManajemenBarang");
+
   if (nama && token) {
     status.innerHTML =
       'Petugas aktif: <span class="petugas">' +
@@ -425,12 +428,24 @@ function perbaruiTampilanLogin() {
     tombolLogin.style.display = "none";
     tombolLogout.style.display = "block";
 
+    // Menu manajemen hanya untuk ANISSA
+    if (tombolManajemenBarang) {
+      tombolManajemenBarang.style.display =
+        nama.trim().toUpperCase() === "ANISSA"
+          ? "block"
+          : "none";
+    }
+
   } else {
     status.textContent =
       "Belum ada petugas yang login.";
 
     tombolLogin.style.display = "block";
     tombolLogout.style.display = "none";
+
+    if (tombolManajemenBarang) {
+      tombolManajemenBarang.style.display = "none";
+    }
   }
 }
 
