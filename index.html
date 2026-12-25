@@ -486,6 +486,32 @@ function hapusSesiLokal() {
 // FORM BARANG MASUK DAN KELUAR
 // ==================================================
 
+function isiPilihanNamaBarang() {
+  const daftar = document.getElementById("pilihanNamaBarang");
+
+  daftar.innerHTML = "";
+
+  daftarBarangTersedia.forEach(function(barang) {
+    const opsi = document.createElement("option");
+    opsi.value = barang[1];
+    daftar.appendChild(opsi);
+  });
+}
+
+function pilihNamaBarangPergerakan() {
+  const nama = document
+    .getElementById("namaBarangPergerakan")
+    .value.trim()
+    .toLowerCase();
+
+  const barang = daftarBarangTersedia.find(function(b) {
+    return String(b[1]).trim().toLowerCase() === nama;
+  });
+
+  document.getElementById("kodePergerakan").value =
+    barang ? barang[0] : "";
+}
+
 function bukaFormPergerakan(jenis) {
   const token = sessionStorage.getItem("GERAI_TOKEN");
 
