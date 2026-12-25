@@ -283,6 +283,7 @@ const URL_WORKER =
   "https://gerai-kdkmp-karanglo.i-towor.workers.dev";
 
 let jenisPergerakanAktif = "";
+let daftarBarangTersedia = [];
 
 // ==================================================
 // PENGHUBUNG CLOUDFLARE WORKER
@@ -656,9 +657,11 @@ function terimaDataBarang(data) {
   const status = document.getElementById("status");
 
   if (!Array.isArray(data)) {
-    status.textContent = "Format data tidak sesuai.";
-    return;
+  status.textContent = "Format data tidak sesuai.";
+  return;
   }
+
+  daftarBarangTersedia = data;
 
   status.textContent =
     "Berhasil mengambil " + data.length + " jenis barang.";
