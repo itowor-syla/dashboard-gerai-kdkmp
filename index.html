@@ -194,32 +194,39 @@
   </div>
 
   <!-- MENU DASHBOARD -->
-  <div class="menu">
-    <button onclick="bukaFormPergerakan('MASUK')">
-      BARANG MASUK
-    </button>
+<div class="menu">
+  <button onclick="bukaFormPergerakan('MASUK')">
+    BARANG MASUK
+  </button>
 
-    <button onclick="bukaFormPergerakan('KELUAR')">
-      BARANG KELUAR
-    </button>
+  <button onclick="bukaFormPergerakan('KELUAR')">
+    BARANG KELUAR
+  </button>
 
-    <button onclick="pesanBelumTersedia()">
-      PENJUALAN
-    </button>
+  <button onclick="pesanBelumTersedia()">
+    PENJUALAN
+  </button>
 
-    <button onclick="pesanBelumTersedia()">
-      TRANSAKSI
-    </button>
+  <button onclick="pesanBelumTersedia()">
+    TRANSAKSI
+  </button>
 
-    <button onclick="bukaBarang()">
-      STOK BARANG
-    </button>
+  <button onclick="bukaBarang()">
+    STOK BARANG
+  </button>
 
-    <button onclick="pesanBelumTersedia()">
-      LAPORAN
-    </button>
-  </div>
+  <button onclick="pesanBelumTersedia()">
+    LAPORAN
+  </button>
 
+  <button
+    id="tombolManajemenBarang"
+    onclick="bukaManajemenBarang()"
+    style="display:none;">
+    MANAJEMEN BARANG
+  </button>
+</div>
+  
   <!-- FORM BARANG MASUK / KELUAR -->
   <div class="panel" id="panelPergerakan" style="display:none;">
     <h3 id="judulPergerakan">PENCATATAN BARANG</h3>
