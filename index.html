@@ -38,7 +38,7 @@
     }
 
     button {
-      padding: 20px 8px;
+      padding: 16px 8px;
       border: 0;
       border-radius: 10px;
       background: white;
@@ -50,12 +50,69 @@
 
     button:active { background: #dcfce7; }
 
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
     .panel {
       background: white;
       padding: 16px;
       margin-top: 18px;
       border-radius: 10px;
       overflow-x: auto;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin: 6px 0 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .tombolUtama {
+      background: #166534;
+      color: white;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .tombolKeluar {
+      background: #dc2626;
+      color: white;
+      padding: 10px;
+      margin-top: 8px;
+    }
+
+    .status {
+      margin-top: 12px;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .pesan {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      white-space: pre-line;
+    }
+
+    .berhasil {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .gagal {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .petugas {
+      color: #166534;
+      font-weight: bold;
     }
 
     table {
@@ -73,12 +130,6 @@
     th:last-child, td:last-child {
       text-align: right;
     }
-
-    .status {
-      margin-top: 12px;
-      color: #64748b;
-      font-size: 13px;
-    }
   </style>
 </head>
 
@@ -90,28 +141,486 @@
     <div>Dashboard Pengelolaan Toko</div>
   </div>
 
-  <div class="menu">
-    <button onclick="bukaFormBarangMasuk()">BARANG MASUK</button>
-    <button onclick="bukaBarang()">BARANG KELUAR</button>
-    <button>PENJUALAN</button>
-    <button>TRANSAKSI</button>
-    <button onclick="bukaBarang()">STOK BARANG</button>
-    <button>LAPORAN</button>
+  <!-- STATUS LOGIN PETUGAS -->
+  <div class="panel">
+    <div id="statusLogin">
+      Belum ada petugas yang login.
+    </div>
+
+    <button
+      id="tombolLogin"
+      class="tombolUtama"
+      onclick="tampilkanLogin()">
+      LOGIN PETUGAS
+    </button>
+
+    <button
+      id="tombolLogout"
+      class="tombolKeluar"
+      onclick="logoutPetugas()"
+      style="display:none;">
+      LOGOUT
+    </button>
   </div>
 
+  <!-- FORM LOGIN -->
+  <div class="panel" id="panelLogin" style="display:none;">
+    <h3>LOGIN PETUGAS</h3>
+
+    <label>Nama Petugas</label>
+    <select id="namaPetugas">
+      <option value="">Pilih nama petugas</option>
+      <option value="ANISSA">ANISSA</option>
+      <option value="ANGGA">ANGGA</option>
+      <option value="EKY">EKY</option>
+    </select>
+
+    <label>PIN Petugas</label>
+    <input
+      type="password"
+      id="pinPetugas"
+      inputmode="numeric"
+      placeholder="Masukkan PIN petugas"
+      autocomplete="off">
+
+    <button
+      class="tombolUtama"
+      id="tombolProsesLogin"
+      onclick="loginPetugas()">
+      MASUK
+    </button>
+
+    <div id="pesanLogin"></div>
+  </div>
+
+  <!-- MENU DASHBOARD -->
+  <div class="menu">
+    <button onclick="bukaFormPergerakan('MASUK')">
+      BARANG MASUK
+    </button>
+
+    <button onclick="bukaFormPergerakan('KELUAR')">
+      BARANG KELUAR
+    </button>
+
+    <button onclick="pesanBelumTersedia()">
+      PENJUALAN
+    </button>
+
+    <button onclick="pesanBelumTersedia()">
+      TRANSAKSI
+    </button>
+
+    <button onclick="bukaBarang()">
+      STOK BARANG
+    </button>
+
+    <button onclick="pesanBelumTersedia()">
+      LAPORAN
+    </button>
+  </div>
+
+  <!-- FORM BARANG MASUK / KELUAR -->
+  <div class="panel" id="panelPergerakan" style="display:none;">
+    <h3 id="judulPergerakan">PENCATATAN BARANG</h3>
+
+    <div id="infoPetugas"></div>
+
+    <label>Kode Barang</label>
+    <input
+      type="text"
+      id="kodePergerakan"
+      placeholder="Contoh: BR001"
+      autocomplete="off">
+
+    <label>Jumlah</label>
+    <input
+      type="number"
+      id="jumlahPergerakan"
+      min="1"
+      step="1"
+      placeholder="Masukkan jumlah">
+
+    <label>Keterangan</label>
+    <input
+      type="text"
+      id="keteranganPergerakan"
+      placeholder="Contoh: Pembelian">
+
+    <button
+      class="tombolUtama"
+      id="tombolSimpanPergerakan"
+      onclick="simpanPergerakan()">
+      SIMPAN PENCATATAN
+    </button>
+
+    <div id="pesanPergerakan"></div>
+  </div>
+
+  <!-- DAFTAR BARANG -->
   <div class="panel">
     <h3>DAFTAR BARANG</h3>
+
     <div id="status" class="status">
       Menunggu data...
     </div>
+
     <div id="hasil"></div>
   </div>
 
 </div>
 
 <script>
+
+// ==================================================
+// KONFIGURASI
+// ==================================================
+
 const URL_WEB_APP_ANDA =
   "https://script.google.com/macros/s/AKfycbxDfX8dHme59o0AO7G959dL_pHMDeygdQ8YIMc6HEeKhU8nUfPOFkUKIW5eam3YnSZQ/exec";
+
+const URL_WORKER =
+  "https://gerai-kdkmp-karanglo.i-towor.workers.dev";
+
+let jenisPergerakanAktif = "";
+
+// ==================================================
+// PENGHUBUNG CLOUDFLARE WORKER
+// ==================================================
+
+async function panggilWorker(data) {
+  const respons = await fetch(URL_WORKER, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(data)
+  });
+
+  const hasil = await respons.json();
+
+  if (!respons.ok) {
+    throw new Error(
+      hasil.pesan || "Permintaan gagal."
+    );
+  }
+
+  return hasil;
+}
+
+// ==================================================
+// LOGIN PETUGAS
+// ==================================================
+
+function tampilkanLogin() {
+  document.getElementById("panelLogin").style.display =
+    "block";
+
+  document.getElementById("pinPetugas").focus();
+}
+
+async function loginPetugas() {
+  const nama = document.getElementById("namaPetugas").value;
+  const pin = document.getElementById("pinPetugas").value;
+  const tombol = document.getElementById("tombolProsesLogin");
+  const pesan = document.getElementById("pesanLogin");
+
+  if (!nama || !pin) {
+    tampilkanPesan(
+      pesan,
+      "Nama dan PIN harus diisi.",
+      false
+    );
+    return;
+  }
+
+  tombol.disabled = true;
+  tombol.textContent = "MEMERIKSA...";
+
+  try {
+    const hasil = await panggilWorker({
+      action: "LOGIN",
+      nama: nama,
+      pin: pin
+    });
+
+    if (!hasil.berhasil || !hasil.token) {
+      throw new Error(
+        hasil.pesan || "Login gagal."
+      );
+    }
+
+    sessionStorage.setItem(
+      "GERAI_TOKEN",
+      hasil.token
+    );
+
+    sessionStorage.setItem(
+      "GERAI_NAMA",
+      hasil.nama
+    );
+
+    document.getElementById("pinPetugas").value = "";
+    document.getElementById("panelLogin").style.display =
+      "none";
+
+    perbaruiTampilanLogin();
+
+    tampilkanPesan(
+      pesan,
+      "Login berhasil. Selamat bekerja, " + hasil.nama + ".",
+      true
+    );
+
+  } catch (err) {
+    tampilkanPesan(
+      pesan,
+      err.message,
+      false
+    );
+
+  } finally {
+    tombol.disabled = false;
+    tombol.textContent = "MASUK";
+  }
+}
+
+// ==================================================
+// TAMPILAN STATUS LOGIN
+// ==================================================
+
+function perbaruiTampilanLogin() {
+  const nama = sessionStorage.getItem("GERAI_NAMA");
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+
+  const status = document.getElementById("statusLogin");
+  const tombolLogin = document.getElementById("tombolLogin");
+  const tombolLogout = document.getElementById("tombolLogout");
+
+  if (nama && token) {
+    status.innerHTML =
+      'Petugas aktif: <span class="petugas">' +
+      aman(nama) +
+      '</span>';
+
+    tombolLogin.style.display = "none";
+    tombolLogout.style.display = "block";
+
+  } else {
+    status.textContent =
+      "Belum ada petugas yang login.";
+
+    tombolLogin.style.display = "block";
+    tombolLogout.style.display = "none";
+  }
+}
+
+// ==================================================
+// LOGOUT PETUGAS
+// ==================================================
+
+async function logoutPetugas() {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+
+  if (!token) {
+    hapusSesiLokal();
+    return;
+  }
+
+  try {
+    const hasil = await panggilWorker({
+      action: "LOGOUT",
+      token: token
+    });
+
+    if (!hasil.berhasil) {
+      throw new Error(
+        hasil.pesan || "Logout gagal."
+      );
+    }
+
+  } catch (err) {
+    alert(
+      "Tidak dapat menghubungi server untuk logout: " +
+      err.message
+    );
+    return;
+  }
+
+  hapusSesiLokal();
+}
+
+function hapusSesiLokal() {
+  sessionStorage.removeItem("GERAI_TOKEN");
+  sessionStorage.removeItem("GERAI_NAMA");
+
+  document.getElementById("panelPergerakan").style.display =
+    "none";
+
+  document.getElementById("panelLogin").style.display =
+    "none";
+
+  perbaruiTampilanLogin();
+
+  alert("Anda sudah logout.");
+}
+
+// ==================================================
+// FORM BARANG MASUK DAN KELUAR
+// ==================================================
+
+function bukaFormPergerakan(jenis) {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+
+  if (!token) {
+    alert("Silakan login petugas terlebih dahulu.");
+    tampilkanLogin();
+    return;
+  }
+
+  jenisPergerakanAktif = jenis;
+
+  document.getElementById("panelPergerakan").style.display =
+    "block";
+
+  document.getElementById("judulPergerakan").textContent =
+    jenis === "MASUK"
+      ? "PENCATATAN BARANG MASUK"
+      : "PENCATATAN BARANG KELUAR";
+
+  document.getElementById("infoPetugas").innerHTML =
+    'Petugas: <strong>' +
+    aman(sessionStorage.getItem("GERAI_NAMA")) +
+    '</strong>';
+
+  document.getElementById("kodePergerakan").value = "";
+  document.getElementById("jumlahPergerakan").value = "";
+  document.getElementById("keteranganPergerakan").value = "";
+
+  document.getElementById("pesanPergerakan").innerHTML = "";
+
+  document.getElementById("kodePergerakan").focus();
+
+  document.getElementById("panelPergerakan").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// ==================================================
+// SIMPAN BARANG MASUK / KELUAR
+// ==================================================
+
+async function simpanPergerakan() {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+
+  if (!token) {
+    alert("Sesi petugas tidak ditemukan. Silakan login kembali.");
+    tampilkanLogin();
+    return;
+  }
+
+  const kode = document.getElementById("kodePergerakan")
+    .value.trim();
+
+  const jumlah = Number(
+    document.getElementById("jumlahPergerakan").value
+  );
+
+  const keterangan = document.getElementById(
+    "keteranganPergerakan"
+  ).value.trim();
+
+  const pesan = document.getElementById("pesanPergerakan");
+  const tombol = document.getElementById(
+    "tombolSimpanPergerakan"
+  );
+
+  if (!kode || !Number.isInteger(jumlah) || jumlah <= 0) {
+    tampilkanPesan(
+      pesan,
+      "Kode barang dan jumlah harus diisi dengan benar.",
+      false
+    );
+    return;
+  }
+
+  if (!keterangan) {
+    tampilkanPesan(
+      pesan,
+      "Keterangan harus diisi.",
+      false
+    );
+    return;
+  }
+
+  const konfirmasi = confirm(
+    "Apakah data pencatatan ini sudah benar?\n\n" +
+    "Jenis: " + jenisPergerakanAktif + "\n" +
+    "Kode: " + kode + "\n" +
+    "Jumlah: " + jumlah + "\n" +
+    "Keterangan: " + keterangan
+  );
+
+  if (!konfirmasi) return;
+
+  tombol.disabled = true;
+  tombol.textContent = "MENYIMPAN...";
+
+  try {
+    const hasil = await panggilWorker({
+      action: "CATAT_PERGERAKAN",
+      token: token,
+      jenis: jenisPergerakanAktif,
+      kode: kode,
+      jumlah: jumlah,
+      keterangan: keterangan
+    });
+
+    if (!hasil.berhasil) {
+      throw new Error(
+        hasil.pesan || "Pencatatan gagal."
+      );
+    }
+
+    tampilkanPesan(
+      pesan,
+      hasil.pesan +
+      "\nPetugas: " + hasil.petugas +
+      "\nBarang: " + hasil.namaBarang +
+      "\nJumlah: " + hasil.jumlah +
+      "\nStok sekarang: " + hasil.stokSekarang,
+      true
+    );
+
+    ambilBarang();
+
+    document.getElementById("kodePergerakan").value = "";
+    document.getElementById("jumlahPergerakan").value = "";
+    document.getElementById("keteranganPergerakan").value = "";
+
+  } catch (err) {
+    tampilkanPesan(
+      pesan,
+      err.message,
+      false
+    );
+
+    if (
+      err.message.toLowerCase().includes("sesi petugas")
+    ) {
+      hapusSesiLokal();
+      tampilkanLogin();
+    }
+
+  } finally {
+    tombol.disabled = false;
+    tombol.textContent = "SIMPAN PENCATATAN";
+  }
+}
+
+// ==================================================
+// DAFTAR BARANG
+// ==================================================
 
 function bukaBarang() {
   ambilBarang();
@@ -121,13 +630,11 @@ function ambilBarang() {
   document.getElementById("status").textContent =
     "Sedang mengambil data barang...";
 
-  const callback =
-    "terimaDataBarang";
+  const callback = "terimaDataBarang";
 
   const script = document.createElement("script");
 
-  
-script.src =
+  script.src =
     URL_WEB_APP_ANDA +
     "?aksi=daftarBarang&callback=" + callback +
     "&waktu=" + Date.now();
@@ -135,10 +642,12 @@ script.src =
   script.onerror = function() {
     document.getElementById("status").textContent =
       "Gagal mengambil data barang.";
+
     script.remove();
   };
 
   document.body.appendChild(script);
+
   setTimeout(() => script.remove(), 15000);
 }
 
@@ -259,7 +768,11 @@ function terimaDataBarang(data) {
     });
   });
 }
-  
+
+// ==================================================
+// FUNGSI BANTUAN
+// ==================================================
+
 function aman(teks) {
   return String(teks).replace(/[&<>"']/g, function(huruf) {
     return {
@@ -272,9 +785,27 @@ function aman(teks) {
   });
 }
 
+function tampilkanPesan(elemen, teks, sukses) {
+  elemen.className = "pesan " +
+    (sukses ? "berhasil" : "gagal");
+
+  elemen.textContent = teks;
+}
+
+function pesanBelumTersedia() {
+  alert(
+    "Menu ini belum dihubungkan dalam tahap pengembangan ini."
+  );
+}
+
+// ==================================================
+// SAAT DASHBOARD DIBUKA
+// ==================================================
+
+perbaruiTampilanLogin();
 ambilBarang();
+
 </script>
 
 </body>
 </html>
-
