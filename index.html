@@ -1249,6 +1249,131 @@ function bukaFormPenjualan() {
     behavior: "smooth"
   });
 }
+  
+function pilihBarangPenjualan() {
+  const nama = document.getElementById("namaBarangPenjualan")
+    .value.trim().toLowerCase();
+
+  const barang = daftarBarangTersedia.find(function(item) {
+    return String(item.nama || "").trim().toLowerCase() === nama;
+  });
+
+  if (!barang) {
+    document.getElementById("kodeBarangPenjualan").value = "";
+    document.getElementById("hargaBarangPenjualan").value = "";
+    document.getElementById("subtotalBarangPenjualan").value = "";
+    return;
+  }
+
+  document.getElementById("kodeBarangPenjualan").value =
+    barang.kode || "";
+
+  document.getElementById("hargaBarangPenjualan").value =
+    "Rp" + Number(barang.hargaJual || 0).toLocaleString("id-ID");
+
+  hitungSubtotalPenjualan();
+}
+
+function hitungSubtotalPenjualan() {
+  const barang = daftarBarangTersedia.find(function(item) {
+    return String(item.kode || "") ===
+      document.getElementById("kodeBarangPenjualan").value;
+  });
+
+  const jumlah = Number(
+    document.getElementById("jumlahBarangPenjualan").value
+  );
+
+  const harga = Number(barang && barang.hargaJual || 0);
+
+  const subtotal = Number.isInteger(jumlah) && jumlah > 0
+    ? jumlah * harga
+    : 0;
+
+  document.getElementById("subtotalBarangPenjualan").value =
+    "Rp" + subtotal.toLocaleString("id-ID");
+}
+
+
+let rincianPenjualanWeb = [];
+
+function tambahBarangPenjualan() {
+  const kode = document.getElementById("kodeBarangPenjualan").value;
+  const jumlah = Number(
+    document.getElementById("jumlahBarangPenjualan").value
+  );
+
+  const pesan = document.getElementById("pesanPenjualan");
+
+  const barang = daftarBarangTersedia.find(function(item) {
+    return String(item.kode || "") === kode;
+  });
+
+  if (!barang) {
+    tampilkanPesan(pesan, "Silakan pilih barang terlebih dahulu.", false);
+    return;
+  }
+
+  if (!Number.isInteger(jumlah) || jumlah <= 0) {
+    tampilkanPesan(pesan, "Jumlah barang harus lebih dari nol.", false);
+    return;
+  }
+
+  const sudahAda = rincianPenjualanWeb.find(function(item) {
+    return item.kode === kode;
+  });
+
+  if (sudahAda) {
+    sudahAda.jumlah += jumlah;
+  } else {
+    if (rincianPenjualanWeb.length >= 30) {
+      tampilkanPesan(pesan, "Maksimal 30 jenis barang dalam satu transaksi.", false);
+      return;
+    }
+
+    rincianPenjualanWeb.push({
+      kode: kode,
+      nama: barang.nama,
+      jumlah: jumlah,
+      harga: Number(barang.hargaJual || 0)
+    });
+  }
+
+  tampilkanRincianPenjualan();
+
+  document.getElementById("namaBarangPenjualan").value = "";
+  document.getElementById("kodeBarangPenjualan").value = "";
+  document.getElementById("jumlahBarangPenjualan").value = "";
+  document.getElementById("hargaBarangPenjualan").value = "";
+  document.getElementById("subtotalBarangPenjualan").value = "";
+
+  tampilkanPesan(pesan, "Barang berhasil ditambahkan ke daftar.", true);
+}
+
+function tampilkanRincianPenjualan() {
+  const tempat = document.getElementById("daftarRincianPenjualan");
+  let total = 0;
+
+  let html = "<table><tr><th>Barang</th><th>Jumlah</th><th>Subtotal</th></tr>";
+
+  rincianPenjualanWeb.forEach(function(item) {
+    const subtotal = item.jumlah * item.harga;
+    total += subtotal;
+
+    html += "<tr>" +
+      "<td>" + aman(item.nama) + "</td>" +
+      "<td>" + item.jumlah + "</td>" +
+      "<td>Rp" + subtotal.toLocaleString("id-ID") + "</td>" +
+      "</tr>";
+  });
+
+  html += "</table>";
+
+  tempat.innerHTML = html;
+
+  document.getElementById("totalPenjualan").textContent =
+    "TOTAL: Rp" + total.toLocaleString("id-ID");
+}
 
 // ==================================================
 // SAAT DASHBOARD DIBUKA
