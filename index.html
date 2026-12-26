@@ -1375,6 +1375,82 @@ function tampilkanRincianPenjualan() {
     "TOTAL: Rp" + total.toLocaleString("id-ID");
 }
 
+async function simpanPenjualan() {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+  const pesan = document.getElementById("pesanPenjualan");
+  const tombol = document.getElementById("tombolSimpanPenjualan");
+
+  if (!token) {
+    alert("Sesi petugas tidak ditemukan. Silakan login kembali.");
+    tampilkanLogin();
+    return;
+  }
+
+  if (rincianPenjualanWeb.length === 0) {
+    tampilkanPesan(pesan, "Belum ada barang dalam daftar penjualan.", false);
+    return;
+  }
+
+  const total = rincianPenjualanWeb.reduce(function(sum, item) {
+    return sum + item.jumlah * item.harga;
+  }, 0);
+
+  const konfirmasi = confirm(
+    "Simpan transaksi penjualan ini?\n\n" +
+    "Jumlah jenis barang: " + rincianPenjualanWeb.length +
+    "\nTotal: Rp" + total.toLocaleString("id-ID") +
+    "\nPembayaran: TUNAI"
+  );
+
+  if (!konfirmasi) return;
+
+  tombol.disabled = true;
+  tombol.textContent = "MENYIMPAN...";
+
+  try {
+    const hasil = await panggilWorker({
+      action: "SIMPAN_PENJUALAN",
+      token: token,
+      daftarBarang: rincianPenjualanWeb.map(function(item) {
+        return {
+          kode: item.kode,
+          jumlah: item.jumlah
+        };
+      })
+    });
+
+    if (!hasil.berhasil) {
+      throw new Error(hasil.pesan || "Penjualan gagal disimpan.");
+    }
+
+    tampilkanPesan(
+      pesan,
+      hasil.pesan +
+      "\nID Transaksi: " + hasil.id +
+      "\nTotal: Rp" + Number(hasil.total).toLocaleString("id-ID") +
+      "\nPembayaran: " + hasil.metode +
+      "\nJumlah jenis barang: " + hasil.jumlahBarang,
+      true
+    );
+
+    rincianPenjualanWeb = [];
+    tampilkanRincianPenjualan();
+    ambilBarang();
+
+  } catch (err) {
+    tampilkanPesan(pesan, err.message, false);
+
+    if (err.message.toLowerCase().includes("sesi petugas")) {
+      hapusSesiLokal();
+      tampilkanLogin();
+    }
+
+  } finally {
+    tombol.disabled = false;
+    tombol.textContent = "SIMPAN PENJUALAN";
+  }
+}
+
 // ==================================================
 // SAAT DASHBOARD DIBUKA
 // ==================================================
