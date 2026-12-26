@@ -1363,9 +1363,14 @@ function tampilkanRincianPenjualan() {
   const tempat = document.getElementById("daftarRincianPenjualan");
   let total = 0;
 
-  let html = "<table><tr><th>Barang</th><th>Jumlah</th><th>Subtotal</th></tr>";
+  let html = "<table><tr>" +
+    "<th>Barang</th>" +
+    "<th>Jumlah</th>" +
+    "<th>Subtotal</th>" +
+    "<th>Aksi</th>" +
+    "</tr>";
 
-  rincianPenjualanWeb.forEach(function(item) {
+  rincianPenjualanWeb.forEach(function(item, index) {
     const subtotal = item.jumlah * item.harga;
     total += subtotal;
 
@@ -1373,6 +1378,7 @@ function tampilkanRincianPenjualan() {
       "<td>" + aman(item.nama) + "</td>" +
       "<td>" + item.jumlah + "</td>" +
       "<td>Rp" + subtotal.toLocaleString("id-ID") + "</td>" +
+      '<td><button type="button" onclick="hapusBarangPenjualan(' + index + ')">HAPUS</button></td>' +
       "</tr>";
   });
 
@@ -1383,6 +1389,23 @@ function tampilkanRincianPenjualan() {
   document.getElementById("totalPenjualan").textContent =
     "TOTAL: Rp" + total.toLocaleString("id-ID");
 }
+
+function hapusBarangPenjualan(index) {
+  if (index < 0 || index >= rincianPenjualanWeb.length) {
+    return;
+  }
+
+  const nama = rincianPenjualanWeb[index].nama;
+
+  if (!confirm("Hapus " + nama + " dari daftar penjualan?")) {
+    return;
+  }
+
+  rincianPenjualanWeb.splice(index, 1);
+
+  tampilkanRincianPenjualan();
+}
+
 
 async function simpanPenjualan() {
   const token = sessionStorage.getItem("GERAI_TOKEN");
