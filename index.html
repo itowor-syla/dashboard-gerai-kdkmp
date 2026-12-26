@@ -1287,7 +1287,33 @@ function bukaFormPenjualan() {
     behavior: "smooth"
   });
 }
-  
+
+function bukaMenuTransaksi() {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+
+  if (!token) {
+    alert("Silakan login petugas terlebih dahulu.");
+    tampilkanLogin();
+    return;
+  }
+
+  document.getElementById("panelPergerakan").style.display = "none";
+  document.getElementById("panelPenjualan").style.display = "none";
+  document.getElementById("panelTransaksi").style.display = "block";
+
+  document.getElementById("infoPetugasTransaksi").innerHTML =
+    'Petugas: <strong>' +
+    aman(sessionStorage.getItem("GERAI_NAMA")) +
+    '</strong>';
+
+  document.getElementById("pesanTransaksi").innerHTML = "";
+  document.getElementById("hasilRiwayatTransaksi").innerHTML = "";
+
+  document.getElementById("panelTransaksi").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
 function pilihBarangPenjualan() {
   const nama = document.getElementById("namaBarangPenjualan")
     .value.trim().toLowerCase();
@@ -1435,7 +1461,6 @@ function hapusBarangPenjualan(index) {
   tampilkanRincianPenjualan();
 }
 
-
 async function simpanPenjualan() {
   const token = sessionStorage.getItem("GERAI_TOKEN");
   const pesan = document.getElementById("pesanPenjualan");
@@ -1511,7 +1536,139 @@ async function simpanPenjualan() {
     tombol.textContent = "SIMPAN PENJUALAN";
   }
 }
+  
+async function muatRiwayatTransaksi() {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+  const pesan = document.getElementById("pesanTransaksi");
+  const hasilTampilan = document.getElementById("hasilRiwayatTransaksi");
 
+  if (!token) {
+    alert("Sesi petugas tidak ditemukan. Silakan login kembali.");
+    tampilkanLogin();
+    return;
+  }
+
+  const tanggalMulai = document.getElementById("tanggalMulaiTransaksi").value;
+  const tanggalAkhir = document.getElementById("tanggalAkhirTransaksi").value;
+
+  if (!tanggalMulai || !tanggalAkhir) {
+    tampilkanPesan(pesan, "Silakan isi tanggal mulai dan tanggal akhir.", false);
+    return;
+  }
+
+  pesan.innerHTML = "Mengambil riwayat transaksi...";
+  hasilTampilan.innerHTML = "";
+
+  try {
+    const data = await panggilWorker({
+      action: "AMBIL_RIWAYAT_TRANSAKSI",
+      token: token,
+      tanggalMulai: tanggalMulai,
+      tanggalAkhir: tanggalAkhir
+    });
+
+    if (!data.berhasil) {
+      throw new Error(data.pesan || "Riwayat transaksi gagal diambil.");
+    }
+
+    tampilkanPesan(
+      pesan,
+      "Berhasil mengambil " + data.jumlahTransaksi + " transaksi.",
+      true
+    );
+
+    tampilkanDaftarRiwayatTransaksi(data.data || []);
+
+  } catch (err) {
+    tampilkanPesan(pesan, err.message, false);
+
+    if (err.message.toLowerCase().includes("sesi petugas")) {
+      hapusSesiLokal();
+      tampilkanLogin();
+    }
+  }
+}
+
+function tampilkanDaftarRiwayatTransaksi(daftar) {
+  const tempat = document.getElementById("hasilRiwayatTransaksi");
+
+  if (!daftar.length) {
+    tempat.innerHTML =
+      "<p style='text-align:center;'>Tidak ada transaksi pada periode tersebut.</p>";
+    return;
+  }
+
+  let html = "";
+
+  daftar.forEach(function(transaksi, index) {
+    html += `
+      <div style="
+        border:1px solid #ccc;
+        border-radius:8px;
+        padding:12px;
+        margin-top:12px;
+        background:#fff;
+      ">
+
+        <h4>TRANSAKSI ${index + 1}</h4>
+
+        <p><strong>ID:</strong> ${aman(transaksi.id)}</p>
+        <p><strong>Waktu:</strong> ${aman(transaksi.waktu)}</p>
+        <p><strong>Petugas:</strong> ${aman(transaksi.dicatatOleh)}</p>
+        <p><strong>Pembayaran:</strong> ${aman(transaksi.metode)}</p>
+
+        <hr>
+
+        <strong>RINCIAN BARANG</strong>
+
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; margin-top:8px;">
+            <thead>
+              <tr>
+                <th style="border:1px solid #ccc; padding:7px;">Barang</th>
+                <th style="border:1px solid #ccc; padding:7px;">Jumlah</th>
+                <th style="border:1px solid #ccc; padding:7px;">Harga</th>
+                <th style="border:1px solid #ccc; padding:7px;">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>
+    `;
+
+    (transaksi.rincian || []).forEach(function(item) {
+      html += `
+        <tr>
+          <td style="border:1px solid #ccc; padding:7px;">
+            ${aman(item.nama)}
+          </td>
+          <td style="border:1px solid #ccc; padding:7px; text-align:center;">
+            ${Number(item.jumlah).toLocaleString("id-ID")}
+          </td>
+          <td style="border:1px solid #ccc; padding:7px; text-align:right;">
+            Rp${Number(item.harga).toLocaleString("id-ID")}
+          </td>
+          <td style="border:1px solid #ccc; padding:7px; text-align:right;">
+            Rp${Number(item.subtotal).toLocaleString("id-ID")}
+          </td>
+        </tr>
+      `;
+    });
+
+    html += `
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="text-align:right;">
+          TOTAL: Rp${Number(transaksi.total).toLocaleString("id-ID")}
+        </h3>
+
+      </div>
+    `;
+  });
+
+  tempat.innerHTML = html;
+}
+  
 // ==================================================
 // SAAT DASHBOARD DIBUKA
 // ==================================================
