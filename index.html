@@ -1308,7 +1308,31 @@ function bukaMenuTransaksi() {
 
   document.getElementById("pesanTransaksi").innerHTML = "";
   document.getElementById("hasilRiwayatTransaksi").innerHTML = "";
+  // PENGATURAN BATAS TANGGAL RIWAYAT
+  const hariIni = new Date();
 
+  const tanggalAkhir = [
+    hariIni.getFullYear(),
+    String(hariIni.getMonth() + 1).padStart(2, "0"),
+    String(hariIni.getDate()).padStart(2, "0")
+  ].join("-");
+
+  const batasAwal = new Date(hariIni);
+  batasAwal.setDate(batasAwal.getDate() - 60);
+
+  const tanggalMulai = [
+    batasAwal.getFullYear(),
+    String(batasAwal.getMonth() + 1).padStart(2, "0"),
+    String(batasAwal.getDate()).padStart(2, "0")
+  ].join("-");
+
+  document.getElementById("tanggalMulaiTransaksi").min = tanggalMulai;
+  document.getElementById("tanggalMulaiTransaksi").max = tanggalAkhir;
+  document.getElementById("tanggalMulaiTransaksi").value = tanggalMulai;
+
+  document.getElementById("tanggalAkhirTransaksi").min = tanggalMulai;
+  document.getElementById("tanggalAkhirTransaksi").max = tanggalAkhir;
+  document.getElementById("tanggalAkhirTransaksi").value = tanggalAkhir;
   document.getElementById("panelTransaksi").scrollIntoView({
     behavior: "smooth"
   });
