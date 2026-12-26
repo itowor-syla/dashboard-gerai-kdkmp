@@ -1280,7 +1280,7 @@ function bukaFormPenjualan() {
     aman(sessionStorage.getItem("GERAI_NAMA")) +
     '</strong>';
 
-  document.getElementById("panelPergerakan").style.display = "none";
+  tutupSemuaPanelMenu();
   document.getElementById("panelPenjualan").style.display = "block";
 
   document.getElementById("panelPenjualan").scrollIntoView({
