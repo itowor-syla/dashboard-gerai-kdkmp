@@ -1622,7 +1622,50 @@ function tampilkanDaftarRiwayatTransaksi(daftar) {
     return;
   }
 
-  let html = "";
+  // REKAP PENJUALAN
+  const jumlahTransaksi = daftar.length;
+
+  const totalOmzet = daftar.reduce(function(total, transaksi) {
+    return total + (Number(transaksi.total) || 0);
+  }, 0);
+
+  let html = `
+    <div style="
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:10px;
+      margin-top:15px;
+      margin-bottom:15px;
+    ">
+
+      <div style="
+        border:1px solid #ccc;
+        border-radius:8px;
+        padding:12px;
+        background:#f5f7fa;
+        text-align:center;
+      ">
+        <div style="font-size:13px;">JUMLAH TRANSAKSI</div>
+        <div style="font-size:22px;font-weight:bold;">
+          ${jumlahTransaksi.toLocaleString("id-ID")}
+        </div>
+      </div>
+
+      <div style="
+        border:1px solid #ccc;
+        border-radius:8px;
+        padding:12px;
+        background:#f5f7fa;
+        text-align:center;
+      ">
+        <div style="font-size:13px;">TOTAL OMZET</div>
+        <div style="font-size:20px;font-weight:bold;">
+          Rp${totalOmzet.toLocaleString("id-ID")}
+        </div>
+      </div>
+
+    </div>
+  `;
 
   daftar.forEach(function(transaksi, index) {
     html += `
