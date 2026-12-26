@@ -1288,6 +1288,22 @@ function bukaFormPenjualan() {
   });
 }
 
+function tutupSemuaPanelMenu() {
+  const daftarPanel = [
+    "panelPergerakan",
+    "panelPenjualan",
+    "panelTransaksi",
+    "panelManajemenBarang"
+  ];
+
+  daftarPanel.forEach(function(id) {
+    const panel = document.getElementById(id);
+    if (panel) {
+      panel.style.display = "none";
+    }
+  });
+}
+  
 function bukaMenuTransaksi() {
   const token = sessionStorage.getItem("GERAI_TOKEN");
 
