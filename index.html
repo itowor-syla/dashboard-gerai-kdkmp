@@ -1213,6 +1213,44 @@ function pesanBelumTersedia() {
 }
 
 // ==================================================
+// BUKA FORM PENJUALAN
+// ==================================================
+
+function bukaFormPenjualan() {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+
+  if (!token) {
+    alert("Silakan login petugas terlebih dahulu.");
+    tampilkanLogin();
+    return;
+  }
+
+  isiPilihanNamaBarang();
+
+  document.getElementById("namaBarangPenjualan").value = "";
+  document.getElementById("kodeBarangPenjualan").value = "";
+  document.getElementById("jumlahBarangPenjualan").value = "";
+  document.getElementById("hargaBarangPenjualan").value = "";
+  document.getElementById("subtotalBarangPenjualan").value = "";
+
+  document.getElementById("daftarRincianPenjualan").innerHTML = "";
+  document.getElementById("totalPenjualan").textContent = "TOTAL: Rp0";
+  document.getElementById("pesanPenjualan").innerHTML = "";
+
+  document.getElementById("infoPetugasPenjualan").innerHTML =
+    'Petugas: <strong>' +
+    aman(sessionStorage.getItem("GERAI_NAMA")) +
+    '</strong>';
+
+  document.getElementById("panelPergerakan").style.display = "none";
+  document.getElementById("panelPenjualan").style.display = "block";
+
+  document.getElementById("panelPenjualan").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// ==================================================
 // SAAT DASHBOARD DIBUKA
 // ==================================================
 
