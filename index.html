@@ -955,7 +955,13 @@ async function muatDaftarPenerimaVerifikasi() {
         Kategori: ${penerima.kategori}<br>
         Tanggal Daftar: ${penerima.tanggalDaftar}
       `;
+      const tombol = document.createElement("button");
+      tombol.textContent = "VERIFIKASI PENERIMA";
+      tombol.onclick = function() {
+        verifikasiPenerima(penerima.idPenerima);
+      };
 
+      kartu.appendChild(tombol);
       tempat.appendChild(kartu);
     });
 
