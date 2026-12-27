@@ -845,6 +845,52 @@ function bukaMenuPenerimaManfaat() {
     behavior: "smooth"
   });
 }
+  
+async function daftarPenerimaBaru() {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+
+  const data = {
+    nik: document.getElementById("nikPenerima").value.trim(),
+    nama: document.getElementById("namaPenerima").value.trim(),
+    alamat: document.getElementById("alamatPenerima").value.trim(),
+    kategori: document.getElementById("kategoriPenerima").value
+  };
+
+  if (!/^\d{16}$/.test(data.nik)) {
+    alert("NIK harus terdiri dari 16 angka.");
+    return;
+  }
+
+  if (!data.nama || !data.alamat) {
+    alert("Nama dan alamat wajib diisi.");
+    return;
+  }
+
+  const pesan = document.getElementById(
+    "pesanPendaftaranPenerima"
+  );
+
+  pesan.textContent = "Menyimpan pendaftaran...";
+
+  try {
+    const hasil = await panggilWorker({
+      action: "DAFTAR_PENERIMA",
+      token: token,
+      data: data
+    });
+
+    pesan.textContent =
+      hasil.pesan + " ID: " + hasil.idPenerima;
+
+    document.getElementById("nikPenerima").value = "";
+    document.getElementById("namaPenerima").value = "";
+    document.getElementById("alamatPenerima").value = "";
+    document.getElementById("kategoriPenerima").value = "BIASA";
+
+  } catch (err) {
+    pesan.textContent = "Gagal: " + err.message;
+  }
+}
 
 // ======================================
 // MENUTUP MANAJEMEN BARANG
