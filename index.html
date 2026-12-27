@@ -1186,7 +1186,17 @@ async function simpanPergerakan() {
 // ==================================================
 
 function bukaBarang() {
+  tutupSemuaPanelMenu();
+
+  const panel = document.getElementById("panelDaftarBarang");
+
+  panel.style.display = "block";
+
   ambilBarang();
+
+  panel.scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
 function ambilBarang() {
