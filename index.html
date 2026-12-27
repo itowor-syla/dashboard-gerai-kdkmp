@@ -803,6 +803,26 @@ function bukaManajemenBarang() {
   });
 }
 
+function bukaMenuPenerimaManfaat() {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+  const nama = sessionStorage.getItem("GERAI_NAMA");
+
+  if (!token || !nama) {
+    alert("Silakan login terlebih dahulu.");
+    tampilkanLogin();
+    return;
+  }
+
+  tutupSemuaPanelMenu();
+
+  const panel = document.getElementById("panelPenerimaManfaat");
+
+  panel.style.display = "block";
+
+  panel.scrollIntoView({
+    behavior: "smooth"
+  });
+}
 
 // ======================================
 // MENUTUP MANAJEMEN BARANG
