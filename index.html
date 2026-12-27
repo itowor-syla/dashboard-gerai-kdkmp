@@ -457,21 +457,43 @@
 <div class="panel" id="panelPenerimaManfaat" style="display:none;">
   <h3>PENGELOLAAN PENERIMA MANFAAT</h3>
 
-  <p>
-    Menu pengelolaan data dan penyaluran komoditas
-    penerima manfaat.
-  </p>
+  <h4>PENDAFTARAN PENERIMA BARU</h4>
+
+  <label>NIK (16 angka)</label>
+  <input
+    type="text"
+    id="nikPenerima"
+    maxlength="16"
+    inputmode="numeric"
+    placeholder="Masukkan NIK"
+  >
+
+  <label>Nama Lengkap</label>
+  <input
+    type="text"
+    id="namaPenerima"
+    placeholder="Masukkan nama lengkap"
+  >
+
+  <label>Alamat</label>
+  <textarea
+    id="alamatPenerima"
+    placeholder="Masukkan alamat lengkap"
+  ></textarea>
+
+  <label>Kategori Penerima</label>
+  <select id="kategoriPenerima">
+    <option value="BIASA">BIASA</option>
+    <option value="PENGUSAHA MIKRO">PENGUSAHA MIKRO</option>
+  </select>
+
+  <button onclick="daftarPenerimaBaru()">
+    SIMPAN PENDAFTARAN
+  </button>
+
+  <p id="pesanPendaftaranPenerima"></p>
+
 </div>
-  <!-- DAFTAR BARANG -->
-  <div class="panel">
-    <h3>DAFTAR BARANG</h3>
-
-    <div id="status" class="status">
-      Menunggu data...
-    </div>
-
-    <div id="hasil"></div>
-  </div>
 
 </div>
 
