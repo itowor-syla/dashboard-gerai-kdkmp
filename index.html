@@ -969,6 +969,43 @@ async function muatDaftarPenerimaVerifikasi() {
     pesan.textContent = "Gagal: " + err.message;
   }
 }
+
+// ==========================================
+// VERIFIKASI PENERIMA MANFAAT
+// ==========================================
+async function verifikasiPenerima(idPenerima) {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+
+  if (!confirm("Apakah penerima ini sudah diperiksa dan akan diverifikasi?")) {
+    return;
+  }
+
+  const keterangan = prompt(
+    "Masukkan keterangan verifikasi (boleh dikosongkan):",
+    ""
+  );
+
+  if (keterangan === null) return;
+
+  try {
+    const hasil = await panggilWorker({
+      action: "VERIFIKASI_PENERIMA",
+      token: token,
+      idPenerima: idPenerima,
+      keterangan: keterangan
+    });
+
+    if (!hasil.berhasil) {
+      throw new Error(hasil.pesan || "Verifikasi gagal.");
+    }
+
+    alert(hasil.pesan);
+    await muatDaftarPenerimaVerifikasi();
+
+  } catch (err) {
+    alert("Gagal melakukan verifikasi: " + err.message);
+  }
+}
   
 // ======================================
 // MENUTUP MANAJEMEN BARANG
