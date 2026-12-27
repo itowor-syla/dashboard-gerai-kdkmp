@@ -916,6 +916,54 @@ async function daftarPenerimaBaru() {
   }
 }
 
+// ==========================================
+// MUAT DAFTAR PENERIMA BELUM DIVERIFIKASI
+// ==========================================
+async function muatDaftarPenerimaVerifikasi() {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+  const pesan = document.getElementById("pesanVerifikasiPenerima");
+  const tempat = document.getElementById("daftarPenerimaVerifikasi");
+
+  pesan.textContent = "Memuat daftar penerima...";
+  tempat.innerHTML = "";
+
+  try {
+    const hasil = await panggilWorker({
+      action: "AMBIL_PENERIMA_BELUM_DIVERIFIKASI",
+      token: token
+    });
+
+    if (!hasil.berhasil) {
+      throw new Error(hasil.pesan || "Gagal mengambil daftar penerima.");
+    }
+
+    if (!hasil.data || hasil.data.length === 0) {
+      pesan.textContent = "Tidak ada penerima yang menunggu verifikasi.";
+      return;
+    }
+
+    pesan.textContent = "Daftar penerima yang menunggu verifikasi:";
+
+    hasil.data.forEach(function(penerima) {
+      const kartu = document.createElement("div");
+      kartu.className = "panel";
+
+      kartu.innerHTML = `
+        <strong>${penerima.nama}</strong><br>
+        ID: ${penerima.idPenerima}<br>
+        Alamat: ${penerima.alamat}<br>
+        Kategori: ${penerima.kategori}<br>
+        Tanggal Daftar: ${penerima.tanggalDaftar}
+      `;
+
+      tempat.appendChild(kartu);
+    });
+
+  } catch (err) {
+    pesan.textContent = "Gagal: " + err.message;
+  }
+}
+  
 // ======================================
 // MENUTUP MANAJEMEN BARANG
 // ======================================
