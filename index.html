@@ -1092,6 +1092,36 @@ async function cariPenerimaUntukPembelian() {
     pesan.textContent = "Gagal: " + err.message;
   }
 }
+
+// ==========================================
+// PILIH PENERIMA UNTUK PEMBELIAN
+// ==========================================
+let penerimaPembelianTerpilih = null;
+
+function pilihPenerimaPembelian(penerima) {
+  penerimaPembelianTerpilih = penerima;
+
+  const identitas = document.getElementById(
+    "identitasPenerimaTerpilih"
+  );
+
+  const form = document.getElementById(
+    "formPembelianPenerima"
+  );
+
+  identitas.textContent =
+    "Nama: " + penerima.nama +
+    " | ID: " + penerima.idPenerima +
+    " | Alamat: " + penerima.alamat +
+    " | Kategori: " + penerima.kategori;
+
+  form.style.display = "block";
+
+  form.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
   
 // ======================================
 // MENUTUP MANAJEMEN BARANG
