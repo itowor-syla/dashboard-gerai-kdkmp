@@ -360,6 +360,86 @@
   <div id="pesanPenjualan"></div>
 </div>
 
+<!-- FORM PEMBELIAN PENERIMA MANFAAT -->
+<div class="panel" id="panelPembelianPenerima" style="display:none;">
+
+  <h3>PEMBELIAN PENERIMA MANFAAT</h3>
+
+  <div id="infoPetugasPembelian"></div>
+
+  <label>Cari Nama Penerima</label>
+  <input
+    type="text"
+    id="cariNamaPenerima"
+    placeholder="Ketik minimal 2 huruf nama penerima"
+    autocomplete="off">
+
+  <button
+    class="tombolUtama"
+    onclick="cariPenerimaPembelian()">
+    CARI PENERIMA
+  </button>
+
+  <div id="hasilCariPenerima"></div>
+
+  <div id="dataPenerimaDipilih" style="display:none;">
+
+    <h4>DATA PENERIMA TERPILIH</h4>
+
+    <div id="infoPenerimaDipilih"></div>
+
+    <hr>
+
+    <h4>DAFTAR BARANG PEMBELIAN</h4>
+
+    <label>Nama Barang</label>
+    <input
+      type="text"
+      id="namaBarangPembelian"
+      list="pilihanBarangPembelian"
+      placeholder="Pilih nama barang"
+      autocomplete="off"
+      onchange="pilihBarangPembelian()">
+
+    <datalist id="pilihanBarangPembelian"></datalist>
+
+    <label>Kode Barang</label>
+    <input
+      type="text"
+      id="kodeBarangPembelian"
+      readonly>
+
+    <label>Jumlah</label>
+    <input
+      type="number"
+      id="jumlahBarangPembelian"
+      min="1"
+      step="1"
+      placeholder="Masukkan jumlah">
+
+    <button
+      class="tombolUtama"
+      onclick="tambahBarangPembelian()">
+      TAMBAH BARANG
+    </button>
+
+    <div id="daftarRincianPembelian"></div>
+
+    <h3 id="totalPembelian">TOTAL: Rp0</h3>
+
+    <button
+      class="tombolUtama"
+      id="tombolSimpanPembelian"
+      onclick="simpanPembelianPenerimaDashboard()">
+      SIMPAN PEMBELIAN
+    </button>
+
+  </div>
+
+  <div id="pesanPembelianPenerima"></div>
+
+</div>
+
   <!-- PANEL RIWAYAT TRANSAKSI -->
 <div class="panel" id="panelTransaksi" style="display:none;">
 
