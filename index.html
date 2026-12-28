@@ -1039,6 +1039,51 @@ function tambahBarangPembelian() {
   document.getElementById("jumlahBarangPembelian").value = "";
 }
 
+function tampilkanRincianPembelian() {
+  const wadah = document.getElementById("daftarRincianPembelian");
+  const totalElement = document.getElementById("totalPembelian");
+
+  let total = 0;
+
+  if (daftarRincianPembelian.length === 0) {
+    wadah.innerHTML = "Belum ada barang yang ditambahkan.";
+    totalElement.textContent = "TOTAL: Rp0";
+    return;
+  }
+
+  wadah.innerHTML = daftarRincianPembelian.map(function(item, index) {
+    const barang = daftarBarangTersedia.find(function(data) {
+      return String(data.kode || "") === String(item.kode);
+    });
+
+    const harga = Number(barang && barang.hargaJual || 0);
+    const subtotal = harga * item.jumlah;
+
+    total += subtotal;
+
+    return `
+      <div class="panel">
+        <strong>${aman(item.nama)}</strong><br>
+        Kode: ${aman(item.kode)}<br>
+        Jumlah: ${item.jumlah}<br>
+        Harga: Rp${harga.toLocaleString("id-ID")}<br>
+        Subtotal: Rp${subtotal.toLocaleString("id-ID")}<br>
+        <button class="tombolUtama"
+          onclick="hapusBarangPembelian(${index})">
+          HAPUS
+        </button>
+      </div>
+    `;
+  }).join("");
+
+  totalElement.textContent = "TOTAL: Rp" + total.toLocaleString("id-ID");
+} 
+
+function hapusBarangPembelian(index) {
+  daftarRincianPembelian.splice(index, 1);
+  tampilkanRincianPembelian();
+}
+  
 function pilihNamaBarangPergerakan() {
   const nama = document
     .getElementById("namaBarangPergerakan")
