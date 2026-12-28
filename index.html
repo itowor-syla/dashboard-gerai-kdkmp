@@ -1173,6 +1173,68 @@ document.getElementById("namaPenerimaKuotaUrea").value =
     block: "start"
   });
 }
+
+  // ==========================================
+// SIMPAN KUOTA UREA PENERIMA
+// ==========================================
+async function simpanKuotaUreaPenerima() {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+
+  const data = {
+    idPenerima: document.getElementById("idPenerimaKuotaUrea").value,
+    kuota: document.getElementById("jumlahKuotaUrea").value,
+    tanggalMulai: document.getElementById("mulaiKuotaUrea").value,
+    tanggalAkhir: document.getElementById("akhirKuotaUrea").value,
+    keterangan: document.getElementById("keteranganKuotaUrea").value
+  };
+
+  const pesan = document.getElementById("pesanKuotaUrea");
+
+  if (!data.idPenerima) {
+    alert("Pilih penerima terlebih dahulu.");
+    return;
+  }
+
+  if (!data.kuota || Number(data.kuota) <= 0) {
+    alert("Masukkan jumlah kuota UREA yang valid.");
+    return;
+  }
+
+  if (!data.tanggalMulai || !data.tanggalAkhir) {
+    alert("Tanggal mulai dan tanggal akhir wajib diisi.");
+    return;
+  }
+
+  if (data.tanggalAkhir < data.tanggalMulai) {
+    alert("Tanggal akhir tidak boleh sebelum tanggal mulai.");
+    return;
+  }
+
+  pesan.textContent = "Menyimpan kuota UREA...";
+
+  try {
+    const hasil = await panggilWorker({
+      action: "ATUR_KUOTA_UREA_PENERIMA",
+      token: token,
+      data: data
+    });
+
+    if (!hasil.berhasil) {
+      throw new Error(hasil.pesan || "Penyimpanan gagal.");
+    }
+
+    pesan.textContent = hasil.pesan;
+    alert(hasil.pesan);
+
+    document.getElementById("jumlahKuotaUrea").value = "";
+    document.getElementById("mulaiKuotaUrea").value = "";
+    document.getElementById("akhirKuotaUrea").value = "";
+    document.getElementById("keteranganKuotaUrea").value = "";
+
+  } catch (err) {
+    pesan.textContent = "Gagal: " + err.message;
+  }
+}
   
 // ======================================
 // MENUTUP MANAJEMEN BARANG
