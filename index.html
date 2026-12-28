@@ -991,13 +991,8 @@ function pilihBarangPembelian() {
 let daftarRincianPembelian = [];
 
 function tambahBarangPembelian() {
-  const kode = document
-    .getElementById("kodeBarangPembelian")
-    .value.trim();
-
-  const jumlah = Number(
-    document.getElementById("jumlahBarangPembelian").value
-  );
+  const kode = document.getElementById("kodeBarangPembelian").value.trim();
+  const jumlah = Number(document.getElementById("jumlahBarangPembelian").value);
 
   if (!kode) {
     alert("Silakan pilih nama barang terlebih dahulu.");
@@ -1025,6 +1020,11 @@ function tambahBarangPembelian() {
   if (sudahAda) {
     sudahAda.jumlah += jumlah;
   } else {
+    if (daftarRincianPembelian.length >= 30) {
+      alert("Maksimal 30 jenis barang dalam satu transaksi.");
+      return;
+    }
+
     daftarRincianPembelian.push({
       kode: kode,
       nama: barang.nama,
