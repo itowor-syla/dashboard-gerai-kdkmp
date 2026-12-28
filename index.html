@@ -2141,6 +2141,9 @@ function bukaFormPenjualan() {
 
 function bukaPembelianPenerima() {
   const token = sessionStorage.getItem("GERAI_TOKEN");
+  penerimaPembelianTerpilih = null;
+  daftarRincianPembelian = [];
+  isiPilihanNamaBarang();
 
   if (!token) {
     alert("Silakan login petugas terlebih dahulu.");
