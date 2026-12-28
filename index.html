@@ -539,7 +539,51 @@
   <h4>DATA PENERIMA TERPILIH</h4>
   <p id="identitasPenerimaTerpilih"></p>
 </div>
+<hr>
 
+<h4>PENGATURAN KUOTA PUPUK UREA</h4>
+
+<label>ID Penerima</label>
+<input
+  type="text"
+  id="idPenerimaKuotaUrea"
+  readonly
+  placeholder="Pilih penerima terlebih dahulu"
+>
+
+<label>Nama Penerima</label>
+<input
+  type="text"
+  id="namaPenerimaKuotaUrea"
+  readonly
+  placeholder="Nama penerima"
+>
+
+<label>Jumlah Kuota UREA (PCS)</label>
+<input
+  type="number"
+  id="jumlahKuotaUrea"
+  min="1"
+  placeholder="Masukkan jumlah kuota"
+>
+
+<label>Tanggal Mulai</label>
+<input type="date" id="mulaiKuotaUrea">
+
+<label>Tanggal Akhir</label>
+<input type="date" id="akhirKuotaUrea">
+
+<label>Keterangan</label>
+<textarea
+  id="keteranganKuotaUrea"
+  placeholder="Keterangan tambahan (opsional)"
+></textarea>
+
+<button onclick="simpanKuotaUreaPenerima()">
+  SIMPAN KUOTA UREA
+</button>
+
+<p id="pesanKuotaUrea"></p>
 </div>
 
 </div>
