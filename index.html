@@ -584,6 +584,57 @@
 </button>
 
 <p id="pesanKuotaUrea"></p>
+
+<hr>
+
+<h4>PENGATURAN KUOTA BERAS SPHP DAN BERAS KITA</h4>
+
+<label>Pilih Komoditas</label>
+<select id="kodeBarangKuotaProgram">
+  <option value="">-- Pilih Komoditas --</option>
+  <option value="17643">Beras SPHP 5 Kg</option>
+  <option value="test1">Beras KITA 5 Kg</option>
+</select>
+
+<label>Kuota Normal (PCS)</label>
+<input
+  type="number"
+  id="jumlahKuotaProgram"
+  min="1"
+  placeholder="Masukkan kuota normal"
+>
+
+<p>Pengusaha Mikro otomatis memperoleh 2 kali kuota normal.</p>
+
+<label>Periode Kuota</label>
+<select id="periodeKuotaProgram">
+  <option value="">-- Pilih Periode --</option>
+  <option value="HARIAN">Harian</option>
+  <option value="MINGGUAN">Mingguan (7 hari)</option>
+  <option value="BULANAN">Bulanan</option>
+  <option value="KHUSUS">Khusus</option>
+</select>
+
+<label>Tanggal Mulai</label>
+<input type="date" id="mulaiKuotaProgram">
+
+<label>Tanggal Akhir</label>
+<input type="date" id="akhirKuotaProgram">
+
+<label>Keterangan</label>
+<textarea
+  id="keteranganKuotaProgram"
+  placeholder="Keterangan tambahan (opsional)"
+></textarea>
+
+<button onclick="simpanKuotaProgram()">
+  SIMPAN KUOTA PROGRAM
+</button>
+
+<p id="pesanKuotaProgram"></p>
+
+</div>
+
 </div>
 
 </div>
