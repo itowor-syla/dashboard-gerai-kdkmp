@@ -941,13 +941,15 @@ function hapusSesiLokal() {
 // ==================================================
 // FORM BARANG MASUK DAN KELUAR
 // ==================================================
-
-  function isiPilihanNamaBarang() {
+ 
+function isiPilihanNamaBarang() {
   const daftar = document.getElementById("pilihanNamaBarang");
   const daftarPenjualan = document.getElementById("pilihanBarangPenjualan");
+  const daftarPembelian = document.getElementById("pilihanBarangPembelian");
 
   daftar.innerHTML = "";
   daftarPenjualan.innerHTML = "";
+  daftarPembelian.innerHTML = "";
 
   daftarBarangTersedia.forEach(function(barang) {
     const nama = String(barang.nama || "").trim();
@@ -961,6 +963,10 @@ function hapusSesiLokal() {
     const opsiPenjualan = document.createElement("option");
     opsiPenjualan.value = nama;
     daftarPenjualan.appendChild(opsiPenjualan);
+
+    const opsiPembelian = document.createElement("option");
+    opsiPembelian.value = nama;
+    daftarPembelian.appendChild(opsiPembelian);
   });
 }
 
