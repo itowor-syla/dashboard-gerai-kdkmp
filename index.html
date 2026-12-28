@@ -970,6 +970,24 @@ function isiPilihanNamaBarang() {
   });
 }
 
+function pilihBarangPembelian() {
+  const nama = document
+    .getElementById("namaBarangPembelian")
+    .value.trim().toUpperCase();
+
+  const barang = daftarBarangTersedia.find(function(item) {
+    return String(item.nama || "").trim().toUpperCase() === nama;
+  });
+
+  if (!barang) {
+    document.getElementById("kodeBarangPembelian").value = "";
+    return;
+  }
+
+  document.getElementById("kodeBarangPembelian").value =
+    barang.kode;
+}
+
 function pilihNamaBarangPergerakan() {
   const nama = document
     .getElementById("namaBarangPergerakan")
