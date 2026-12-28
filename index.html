@@ -1286,6 +1286,84 @@ async function simpanKuotaUreaPenerima() {
     pesan.textContent = "Gagal: " + err.message;
   }
 }
+
+async function simpanKuotaProgram() {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+
+  const data = {
+    kodeBarang: document.getElementById("kodeBarangKuotaProgram").value,
+    kuota: document.getElementById("jumlahKuotaProgram").value,
+    periode: document.getElementById("periodeKuotaProgram").value,
+    tanggalMulai: document.getElementById("mulaiKuotaProgram").value,
+    tanggalAkhir: document.getElementById("akhirKuotaProgram").value,
+    keterangan: document.getElementById("keteranganKuotaProgram").value
+  };
+
+  const pesan = document.getElementById("pesanKuotaProgram");
+
+  if (!token) {
+    alert("Silakan login terlebih dahulu.");
+    return;
+  }
+
+  if (!data.kodeBarang) {
+    alert("Pilih komoditas terlebih dahulu.");
+    return;
+  }
+
+  if (!data.kuota || Number(data.kuota) <= 0) {
+    alert("Masukkan kuota yang valid.");
+    return;
+  }
+
+  if (!data.periode || !data.tanggalMulai) {
+    alert("Periode dan tanggal mulai wajib diisi.");
+    return;
+  }
+
+  if (
+    ["BULANAN", "KHUSUS"].includes(data.periode) &&
+    !data.tanggalAkhir
+  ) {
+    alert("Tanggal akhir wajib diisi.");
+    return;
+  }
+
+  if (
+    data.tanggalAkhir &&
+    data.tanggalAkhir < data.tanggalMulai
+  ) {
+    alert("Tanggal akhir tidak boleh sebelum tanggal mulai.");
+    return;
+  }
+
+  pesan.textContent = "Menyimpan pengaturan kuota...";
+
+  try {
+    const hasil = await panggilWorker({
+      action: "ATUR_KUOTA_PROGRAM",
+      token: token,
+      data: data
+    });
+
+    if (!hasil.berhasil) {
+      throw new Error(hasil.pesan || "Penyimpanan gagal.");
+    }
+
+    pesan.textContent = hasil.pesan;
+    alert(hasil.pesan);
+
+    document.getElementById("kodeBarangKuotaProgram").value = "";
+    document.getElementById("jumlahKuotaProgram").value = "";
+    document.getElementById("periodeKuotaProgram").value = "";
+    document.getElementById("mulaiKuotaProgram").value = "";
+    document.getElementById("akhirKuotaProgram").value = "";
+    document.getElementById("keteranganKuotaProgram").value = "";
+
+  } catch (err) {
+    pesan.textContent = "Gagal: " + err.message;
+  }
+}
   
 // ======================================
 // MENUTUP MANAJEMEN BARANG
