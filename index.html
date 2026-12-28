@@ -987,6 +987,57 @@ function pilihBarangPembelian() {
   document.getElementById("kodeBarangPembelian").value =
     barang.kode;
 }
+  
+let daftarRincianPembelian = [];
+
+function tambahBarangPembelian() {
+  const kode = document
+    .getElementById("kodeBarangPembelian")
+    .value.trim();
+
+  const jumlah = Number(
+    document.getElementById("jumlahBarangPembelian").value
+  );
+
+  if (!kode) {
+    alert("Silakan pilih nama barang terlebih dahulu.");
+    return;
+  }
+
+  if (!Number.isInteger(jumlah) || jumlah <= 0) {
+    alert("Jumlah barang harus berupa bilangan bulat lebih dari nol.");
+    return;
+  }
+
+  const barang = daftarBarangTersedia.find(function(item) {
+    return String(item.kode).trim() === kode;
+  });
+
+  if (!barang) {
+    alert("Barang tidak ditemukan.");
+    return;
+  }
+
+  const sudahAda = daftarRincianPembelian.find(function(item) {
+    return item.kode === kode;
+  });
+
+  if (sudahAda) {
+    sudahAda.jumlah += jumlah;
+  } else {
+    daftarRincianPembelian.push({
+      kode: kode,
+      nama: barang.nama,
+      jumlah: jumlah
+    });
+  }
+
+  tampilkanRincianPembelian();
+
+  document.getElementById("namaBarangPembelian").value = "";
+  document.getElementById("kodeBarangPembelian").value = "";
+  document.getElementById("jumlahBarangPembelian").value = "";
+}
 
 function pilihNamaBarangPergerakan() {
   const nama = document
