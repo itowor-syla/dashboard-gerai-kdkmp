@@ -1956,6 +1956,38 @@ function bukaFormPenjualan() {
   });
 }
 
+function bukaPembelianPenerima() {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+
+  if (!token) {
+    alert("Silakan login petugas terlebih dahulu.");
+    tampilkanLogin();
+    return;
+  }
+
+  document.getElementById("cariNamaPenerima").value = "";
+  document.getElementById("hasilCariPenerima").innerHTML = "";
+  document.getElementById("dataPenerimaDipilih").style.display = "none";
+
+  document.getElementById("infoPenerimaDipilih").innerHTML = "";
+  document.getElementById("daftarRincianPembelian").innerHTML = "";
+  document.getElementById("totalPembelian").textContent = "TOTAL: Rp0";
+  document.getElementById("pesanPembelianPenerima").innerHTML = "";
+
+  document.getElementById("infoPetugasPembelian").innerHTML =
+    'Petugas: <strong>' +
+    aman(sessionStorage.getItem("GERAI_NAMA")) +
+    '</strong>';
+
+  tutupSemuaPanelMenu();
+
+  document.getElementById("panelPembelianPenerima").style.display = "block";
+
+  document.getElementById("panelPembelianPenerima").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
 function tutupSemuaPanelMenu() {
   const daftarPanel = [
     "panelPergerakan",
