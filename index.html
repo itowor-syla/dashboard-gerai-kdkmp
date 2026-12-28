@@ -1145,6 +1145,13 @@ let penerimaPembelianTerpilih = null;
 function pilihPenerimaPembelian(penerima) {
   penerimaPembelianTerpilih = penerima;
 
+// Isi identitas penerima pada formulir kuota UREA
+document.getElementById("idPenerimaKuotaUrea").value =
+  penerima.idPenerima;
+
+document.getElementById("namaPenerimaKuotaUrea").value =
+  penerima.nama;
+  
   const identitas = document.getElementById(
     "identitasPenerimaTerpilih"
   );
