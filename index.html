@@ -1083,6 +1083,69 @@ function hapusBarangPembelian(index) {
   daftarRincianPembelian.splice(index, 1);
   tampilkanRincianPembelian();
 }
+
+async function simpanPembelianPenerimaDashboard() {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+  const pesan = document.getElementById("pesanPembelianPenerima");
+  const tombol = document.getElementById("tombolSimpanPembelian");
+
+  if (!token) {
+    alert("Silakan login kembali.");
+    tampilkanLogin();
+    return;
+  }
+
+  if (!penerimaPembelianTerpilih) {
+    pesan.textContent = "Silakan pilih penerima terlebih dahulu.";
+    return;
+  }
+
+  if (daftarRincianPembelian.length === 0) {
+    pesan.textContent = "Silakan tambahkan barang pembelian.";
+    return;
+  }
+
+  if (!confirm(
+    "Apakah data pembelian penerima manfaat sudah benar dan ingin disimpan?"
+  )) {
+    return;
+  }
+
+  tombol.disabled = true;
+  tombol.textContent = "MENYIMPAN...";
+
+  try {
+    const hasil = await panggilWorker({
+      action: "SIMPAN_PEMBELIAN_PENERIMA",
+      token: token,
+      data: {
+        idPenerima: penerimaPembelianTerpilih.idPenerima,
+        daftarBarang: daftarRincianPembelian.map(function(item) {
+          return {
+            kode: item.kode,
+            jumlah: item.jumlah
+          };
+        })
+      }
+    });
+
+    if (!hasil || !hasil.berhasil) {
+      throw new Error(hasil && hasil.pesan
+        ? hasil.pesan
+        : "Pembelian gagal disimpan.");
+    }
+
+    pesan.textContent = hasil.pesan || "Pembelian berhasil disimpan.";
+    daftarRincianPembelian = [];
+    tampilkanRincianPembelian();
+
+  } catch (error) {
+    pesan.textContent = error.message || "Pembelian gagal disimpan.";
+  } finally {
+    tombol.disabled = false;
+    tombol.textContent = "SIMPAN PEMBELIAN";
+  }
+}
   
 function pilihNamaBarangPergerakan() {
   const nama = document
