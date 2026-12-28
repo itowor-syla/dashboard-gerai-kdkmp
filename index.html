@@ -2027,6 +2027,8 @@ async function cariPenerimaPembelian() {
       hasilElement.textContent = "Penerima tidak ditemukan.";
       return;
     }
+    window.daftarHasilPenerimaPembelian =
+      hasil.daftarPenerima;
 
     hasilElement.innerHTML = hasil.daftarPenerima.map(function(penerima) {
       return `
@@ -2065,6 +2067,53 @@ function tutupSemuaPanelMenu() {
       panel.style.display = "none";
     }
   });
+}
+
+let penerimaPembelianTerpilih = null;
+
+function pilihPenerimaPembelian(idPenerima) {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+
+  if (!token) {
+    alert("Silakan login kembali.");
+    tampilkanLogin();
+    return;
+  }
+
+  const id = String(idPenerima);
+
+  // Cari penerima dari hasil pencarian yang ditampilkan.
+  const tombol = document.querySelectorAll(
+    "#hasilCariPenerima button"
+  );
+
+  let dataDipilih = null;
+
+  // Data penerima akan kita simpan dari hasil pencarian.
+  if (window.daftarHasilPenerimaPembelian) {
+    dataDipilih = window.daftarHasilPenerimaPembelian.find(
+      function(item) {
+        return String(item.idPenerima) === id;
+      }
+    );
+  }
+
+  if (!dataDipilih) {
+    alert("Data penerima tidak ditemukan. Silakan cari ulang.");
+    return;
+  }
+
+  penerimaPembelianTerpilih = dataDipilih;
+
+  document.getElementById("infoPenerimaDipilih").innerHTML =
+    "<strong>" + aman(dataDipilih.nama) + "</strong><br>" +
+    "ID: " + aman(dataDipilih.idPenerima) + "<br>" +
+    "Alamat: " + aman(dataDipilih.alamat) + "<br>" +
+    "Kategori: " + aman(dataDipilih.kategori);
+
+  document.getElementById("dataPenerimaDipilih").style.display = "block";
+
+  document.getElementById("hasilCariPenerima").innerHTML = "";
 }
   
 function bukaMenuTransaksi() {
