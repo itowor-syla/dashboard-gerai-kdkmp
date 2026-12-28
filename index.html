@@ -2176,10 +2176,7 @@ function bukaPembelianPenerima() {
 
 async function cariPenerimaPembelian() {
   const token = sessionStorage.getItem("GERAI_TOKEN");
-  const kataKunci = document
-    .getElementById("cariNamaPenerima")
-    .value.trim();
-
+  const kataKunci = document.getElementById("cariNamaPenerima").value.trim();
   const hasilElement = document.getElementById("hasilCariPenerima");
 
   if (!token) {
@@ -2189,12 +2186,11 @@ async function cariPenerimaPembelian() {
   }
 
   if (kataKunci.length < 2) {
-    hasilElement.innerHTML =
-      "Masukkan minimal 2 huruf nama penerima.";
+    hasilElement.textContent = "Masukkan minimal 2 huruf nama penerima.";
     return;
   }
 
-  hasilElement.innerHTML = "Sedang mencari penerima...";
+  hasilElement.textContent = "Sedang mencari penerima...";
 
   try {
     const hasil = await panggilWorker({
@@ -2203,27 +2199,28 @@ async function cariPenerimaPembelian() {
       kataKunci: kataKunci
     });
 
-    if (!hasil || !hasil.berhasil || !Array.isArray(hasil.daftarPenerima)) {
+    if (!hasil || !hasil.berhasil || !Array.isArray(hasil.data)) {
       hasilElement.textContent =
-        hasil.pesan || "Data penerima tidak ditemukan.";
+        hasil && hasil.pesan
+          ? hasil.pesan
+          : "Data penerima tidak ditemukan.";
       return;
     }
 
-    if (hasil.daftarPenerima.length === 0) {
+    if (hasil.data.length === 0) {
       hasilElement.textContent = "Penerima tidak ditemukan.";
       return;
     }
-    window.daftarHasilPenerimaPembelian =
-      hasil.daftarPenerima;
 
-    hasilElement.innerHTML = hasil.daftarPenerima.map(function(penerima) {
+    window.daftarHasilPenerimaPembelian = hasil.data;
+
+    hasilElement.innerHTML = hasil.data.map(function(penerima) {
       return `
         <div class="panel">
           <strong>${aman(penerima.nama)}</strong><br>
           Alamat: ${aman(penerima.alamat)}<br>
           Kategori: ${aman(penerima.kategori)}<br>
-          <button
-            class="tombolUtama"
+          <button class="tombolUtama"
             onclick="pilihPenerimaPembelian('${aman(penerima.idPenerima)}')">
             PILIH PENERIMA
           </button>
