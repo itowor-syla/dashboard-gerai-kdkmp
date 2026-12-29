@@ -987,7 +987,7 @@ function hapusSesiLokal() {
 // ==================================================
 // FORM BARANG MASUK DAN KELUAR
 // ==================================================
-```javascript
+
 function isiPilihanNamaBarang() {
   const daftar = document.getElementById("pilihanNamaBarang");
   const daftarPenjualan = document.getElementById("pilihanBarangPenjualan");
@@ -1032,9 +1032,7 @@ function isiPilihanNamaBarang() {
     }
   });
 }
-```
 
-```javascript
 function pilihBarangPembelian() {
   const nama = document
     .getElementById("namaBarangPembelian")
@@ -1070,11 +1068,9 @@ function pilihBarangPembelian() {
 
   document.getElementById("kodeBarangPembelian").value = kode;
 }
-```
   
 let daftarRincianPembelian = [];
 
-```javascript
 function tambahBarangPembelian() {
   const kode = document.getElementById("kodeBarangPembelian").value.trim();
   const jumlah = Number(document.getElementById("jumlahBarangPembelian").value);
@@ -1140,7 +1136,6 @@ function tambahBarangPembelian() {
   document.getElementById("kodeBarangPembelian").value = "";
   document.getElementById("jumlahBarangPembelian").value = "";
 }
-```
   
 function tampilkanRincianPembelian() {
   const wadah = document.getElementById("daftarRincianPembelian");
