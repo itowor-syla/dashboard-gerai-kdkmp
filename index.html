@@ -1564,16 +1564,27 @@ async function cariPenerimaUntukPembelian() {
 // ==========================================
 let penerimaPembelianTerpilih = null;
 
+// PILIH PENERIMA UNTUK PEMBELIAN
+// ==========================================
+let penerimaPembelianTerpilih = null;
+
 function pilihPenerimaPembelian(penerima) {
   penerimaPembelianTerpilih = penerima;
 
-// Isi identitas penerima pada formulir kuota UREA
-document.getElementById("idPenerimaKuotaUrea").value =
-  penerima.idPenerima;
+  // Isi identitas penerima pada formulir kuota UREA
+  document.getElementById("idPenerimaKuotaUrea").value =
+    penerima.idPenerima;
 
-document.getElementById("namaPenerimaKuotaUrea").value =
-  penerima.nama;
-  
+  document.getElementById("namaPenerimaKuotaUrea").value =
+    penerima.nama;
+
+  // Isi identitas penerima pada formulir kuota PHONSKA
+  document.getElementById("idPenerimaKuotaPhonska").value =
+    penerima.idPenerima;
+
+  document.getElementById("namaPenerimaKuotaPhonska").value =
+    penerima.nama;
+
   const identitas = document.getElementById(
     "identitasPenerimaTerpilih"
   );
