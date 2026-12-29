@@ -1576,49 +1576,70 @@ async function cariPenerimaUntukPembelian() {
   }
 }
 
-// PILIH PENERIMA UNTUK PEMBELIAN
+// ==========================================
+// PILIH PENERIMA PEMBELIAN DAN KUOTA
 // ==========================================
 let penerimaPembelianTerpilih = null;
+  
+function pilihPenerimaPembelian(idPenerima) {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
 
-function pilihPenerimaPembelian(penerima) {
+  if (!token) {
+    alert("Silakan login kembali.");
+    tampilkanLogin();
+    return;
+  }
+
+  const dataDipilih = window.daftarHasilPenerimaPembelian;
+
+  if (!Array.isArray(dataDipilih)) {
+    alert("Silakan lakukan pencarian penerima kembali.");
+    return;
+  }
+
+  const penerima = dataDipilih.find(function(item) {
+    return String(item.idPenerima) === String(idPenerima);
+  });
+
+  if (!penerima) {
+    alert("Data penerima tidak ditemukan.");
+    return;
+  }
+
   penerimaPembelianTerpilih = penerima;
 
-  // Isi identitas penerima pada formulir kuota UREA
+  // Isi identitas untuk kuota UREA
   document.getElementById("idPenerimaKuotaUrea").value =
     penerima.idPenerima;
 
   document.getElementById("namaPenerimaKuotaUrea").value =
     penerima.nama;
 
-  // Isi identitas penerima pada formulir kuota PHONSKA
+  // Isi identitas untuk kuota PHONSKA
   document.getElementById("idPenerimaKuotaPhonska").value =
     penerima.idPenerima;
 
   document.getElementById("namaPenerimaKuotaPhonska").value =
     penerima.nama;
 
-  const identitas = document.getElementById(
-    "identitasPenerimaTerpilih"
-  );
+  // Isi identitas untuk pembelian penerima
+  document.getElementById("infoPenerimaDipilih").innerHTML =
+    "<strong>" + aman(penerima.nama) + "</strong><br>" +
+    "ID: " + aman(penerima.idPenerima) + "<br>" +
+    "Alamat: " + aman(penerima.alamat) + "<br>" +
+    "Kategori: " + aman(penerima.kategori);
 
-  const form = document.getElementById(
-    "formPembelianPenerima"
-  );
+  document.getElementById("dataPenerimaDipilih").style.display =
+    "block";
 
-  identitas.textContent =
-    "Nama: " + penerima.nama +
-    " | ID: " + penerima.idPenerima +
-    " | Alamat: " + penerima.alamat +
-    " | Kategori: " + penerima.kategori;
+  document.getElementById("hasilCariPenerima").innerHTML = "";
 
-  form.style.display = "block";
+  document.getElementById("pesanCariPenerimaKuota").textContent =
+    "Penerima terpilih: " + penerima.nama;
 
-  form.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+  document.getElementById("hasilCariPenerimaKuota").innerHTML = "";
 }
-
+  
   // ==========================================
 // SIMPAN KUOTA UREA PENERIMA
 // ==========================================
@@ -2533,51 +2554,6 @@ function tutupSemuaPanelMenu() {
       panel.style.display = "none";
     }
   });
-}
-
-function pilihPenerimaPembelian(idPenerima) {
-  const token = sessionStorage.getItem("GERAI_TOKEN");
-
-  if (!token) {
-    alert("Silakan login kembali.");
-    tampilkanLogin();
-    return;
-  }
-
-  const id = String(idPenerima);
-
-  // Cari penerima dari hasil pencarian yang ditampilkan.
-  const tombol = document.querySelectorAll(
-    "#hasilCariPenerima button"
-  );
-
-  let dataDipilih = null;
-
-  // Data penerima akan kita simpan dari hasil pencarian.
-  if (window.daftarHasilPenerimaPembelian) {
-    dataDipilih = window.daftarHasilPenerimaPembelian.find(
-      function(item) {
-        return String(item.idPenerima) === id;
-      }
-    );
-  }
-
-  if (!dataDipilih) {
-    alert("Data penerima tidak ditemukan. Silakan cari ulang.");
-    return;
-  }
-
-  penerimaPembelianTerpilih = dataDipilih;
-
-  document.getElementById("infoPenerimaDipilih").innerHTML =
-    "<strong>" + aman(dataDipilih.nama) + "</strong><br>" +
-    "ID: " + aman(dataDipilih.idPenerima) + "<br>" +
-    "Alamat: " + aman(dataDipilih.alamat) + "<br>" +
-    "Kategori: " + aman(dataDipilih.kategori);
-
-  document.getElementById("dataPenerimaDipilih").style.display = "block";
-
-  document.getElementById("hasilCariPenerima").innerHTML = "";
 }
   
 function bukaMenuTransaksi() {
