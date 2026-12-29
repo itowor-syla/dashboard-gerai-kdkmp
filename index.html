@@ -1028,12 +1028,30 @@ function pilihBarangPembelian() {
   
 let daftarRincianPembelian = [];
 
+```javascript
 function tambahBarangPembelian() {
   const kode = document.getElementById("kodeBarangPembelian").value.trim();
   const jumlah = Number(document.getElementById("jumlahBarangPembelian").value);
 
+  const kodeBarangProgram = [
+    "17644",
+    "18176",
+    "20265",
+    "test1",
+    "17646",
+    "17643",
+    "19353",
+    "19348"
+  ];
+
   if (!kode) {
     alert("Silakan pilih nama barang terlebih dahulu.");
+    return;
+  }
+
+  // PEMBATASAN KOMODITAS PROGRAM
+  if (!kodeBarangProgram.includes(kode)) {
+    alert("Barang tidak termasuk komoditas program penerima manfaat.");
     return;
   }
 
@@ -1076,7 +1094,8 @@ function tambahBarangPembelian() {
   document.getElementById("kodeBarangPembelian").value = "";
   document.getElementById("jumlahBarangPembelian").value = "";
 }
-
+```
+  
 function tampilkanRincianPembelian() {
   const wadah = document.getElementById("daftarRincianPembelian");
   const totalElement = document.getElementById("totalPembelian");
