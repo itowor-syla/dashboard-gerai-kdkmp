@@ -672,6 +672,52 @@
 
 <hr>
 
+<h4>PENGATURAN KUOTA PUPUK PHONSKA</h4>
+
+<label>ID Penerima</label>
+<input
+  type="text"
+  id="idPenerimaKuotaPhonska"
+  readonly
+  placeholder="Pilih penerima terlebih dahulu"
+>
+
+<label>Nama Penerima</label>
+<input
+  type="text"
+  id="namaPenerimaKuotaPhonska"
+  readonly
+  placeholder="Nama penerima"
+>
+
+<label>Jumlah Kuota PHONSKA (Kg)</label>
+<input
+  type="number"
+  id="jumlahKuotaPhonska"
+  min="1"
+  placeholder="Masukkan jumlah kuota"
+>
+
+<label>Tanggal Mulai</label>
+<input type="date" id="mulaiKuotaPhonska">
+
+<label>Tanggal Akhir</label>
+<input type="date" id="akhirKuotaPhonska">
+
+<label>Keterangan</label>
+<textarea
+  id="keteranganKuotaPhonska"
+  placeholder="Keterangan tambahan (opsional)"
+></textarea>
+
+<button onclick="simpanKuotaPhonskaPenerima()">
+  SIMPAN KUOTA PHONSKA
+</button>
+
+<p id="pesanKuotaPhonska"></p>
+
+<hr>
+
 <h4>PENGATURAN KUOTA BERAS SPHP DAN BERAS KITA</h4>
 
 <label>Pilih Komoditas</label>
