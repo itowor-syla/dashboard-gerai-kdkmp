@@ -941,7 +941,7 @@ function hapusSesiLokal() {
 // ==================================================
 // FORM BARANG MASUK DAN KELUAR
 // ==================================================
- 
+```javascript
 function isiPilihanNamaBarang() {
   const daftar = document.getElementById("pilihanNamaBarang");
   const daftarPenjualan = document.getElementById("pilihanBarangPenjualan");
@@ -951,24 +951,42 @@ function isiPilihanNamaBarang() {
   daftarPenjualan.innerHTML = "";
   daftarPembelian.innerHTML = "";
 
+  const kodeBarangProgram = [
+    "17644",
+    "18176",
+    "20265",
+    "test1",
+    "17646",
+    "17643",
+    "19353",
+    "19348"
+  ];
+
   daftarBarangTersedia.forEach(function(barang) {
     const nama = String(barang.nama || "").trim();
+    const kode = String(barang.kode || "").trim();
 
     if (!nama) return;
 
+    // BARANG MASUK DAN KELUAR
     const opsiPergerakan = document.createElement("option");
     opsiPergerakan.value = nama;
     daftar.appendChild(opsiPergerakan);
 
+    // PENJUALAN TOKO
     const opsiPenjualan = document.createElement("option");
     opsiPenjualan.value = nama;
     daftarPenjualan.appendChild(opsiPenjualan);
 
-    const opsiPembelian = document.createElement("option");
-    opsiPembelian.value = nama;
-    daftarPembelian.appendChild(opsiPembelian);
+    // PEMBELIAN PENERIMA MANFAAT
+    if (kodeBarangProgram.includes(kode)) {
+      const opsiPembelian = document.createElement("option");
+      opsiPembelian.value = nama;
+      daftarPembelian.appendChild(opsiPembelian);
+    }
   });
 }
+```
 
 function pilihBarangPembelian() {
   const nama = document
