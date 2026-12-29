@@ -988,10 +988,22 @@ function isiPilihanNamaBarang() {
 }
 ```
 
+```javascript
 function pilihBarangPembelian() {
   const nama = document
     .getElementById("namaBarangPembelian")
     .value.trim().toUpperCase();
+
+  const kodeBarangProgram = [
+    "17644",
+    "18176",
+    "20265",
+    "test1",
+    "17646",
+    "17643",
+    "19353",
+    "19348"
+  ];
 
   const barang = daftarBarangTersedia.find(function(item) {
     return String(item.nama || "").trim().toUpperCase() === nama;
@@ -1002,9 +1014,17 @@ function pilihBarangPembelian() {
     return;
   }
 
-  document.getElementById("kodeBarangPembelian").value =
-    barang.kode;
+  const kode = String(barang.kode || "").trim();
+
+  if (!kodeBarangProgram.includes(kode)) {
+    document.getElementById("kodeBarangPembelian").value = "";
+    alert("Barang ini tidak termasuk komoditas program penerima manfaat.");
+    return;
+  }
+
+  document.getElementById("kodeBarangPembelian").value = kode;
 }
+```
   
 let daftarRincianPembelian = [];
 
