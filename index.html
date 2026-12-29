@@ -1209,7 +1209,11 @@ async function simpanPembelianPenerimaDashboard() {
   const token = sessionStorage.getItem("GERAI_TOKEN");
   const pesan = document.getElementById("pesanPembelianPenerima");
   const tombol = document.getElementById("tombolSimpanPembelian");
-
+  
+  if (prosesSimpanPembelianPenerima) {
+    return;
+  }
+  
   if (!token) {
     alert("Silakan login kembali.");
     tampilkanLogin();
