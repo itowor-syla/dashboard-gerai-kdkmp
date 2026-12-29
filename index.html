@@ -2427,6 +2427,96 @@ async function cariPenerimaPembelian() {
   }
 }
 
+
+async function cariPenerimaUntukKuota() {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+
+  const kataKunci = document
+    .getElementById("cariNamaPenerimaKuota")
+    .value.trim();
+
+  const pesan = document.getElementById("pesanCariPenerimaKuota");
+  const tempat = document.getElementById("hasilCariPenerimaKuota");
+
+  tempat.innerHTML = "";
+
+  if (!token) {
+    pesan.textContent = "Silakan login kembali.";
+    return;
+  }
+
+  if (kataKunci.length < 2) {
+    pesan.textContent = "Masukkan minimal 2 huruf nama penerima.";
+    return;
+  }
+
+  pesan.textContent = "Sedang mencari penerima...";
+
+  try {
+    const hasil = await panggilWorker({
+      action: "CARI_PENERIMA_TERVERIFIKASI",
+      token: token,
+      kataKunci: kataKunci
+    });
+
+    if (!hasil || !hasil.berhasil) {
+      throw new Error(
+        hasil && hasil.pesan
+          ? hasil.pesan
+          : "Pencarian gagal."
+      );
+    }
+
+    if (!Array.isArray(hasil.data) || hasil.data.length === 0) {
+      pesan.textContent = "Penerima terverifikasi tidak ditemukan.";
+      return;
+    }
+
+    pesan.textContent = "Pilih penerima yang sesuai:";
+
+    hasil.data.forEach(function(penerima) {
+      const kartu = document.createElement("div");
+      kartu.className = "panel";
+
+      const identitas = document.createElement("p");
+      identitas.textContent =
+        penerima.nama + " | " +
+        penerima.idPenerima + " | " +
+        penerima.alamat + " | " +
+        penerima.kategori;
+
+      const tombol = document.createElement("button");
+      tombol.textContent = "PILIH PENERIMA";
+
+      tombol.onclick = function() {
+        document.getElementById("idPenerimaKuotaUrea").value =
+          penerima.idPenerima;
+
+        document.getElementById("namaPenerimaKuotaUrea").value =
+          penerima.nama;
+
+        document.getElementById("idPenerimaKuotaPhonska").value =
+          penerima.idPenerima;
+
+        document.getElementById("namaPenerimaKuotaPhonska").value =
+          penerima.nama;
+
+        pesan.textContent =
+          "Penerima terpilih: " + penerima.nama;
+
+        tempat.innerHTML = "";
+      };
+
+      kartu.appendChild(identitas);
+      kartu.appendChild(tombol);
+      tempat.appendChild(kartu);
+    });
+
+  } catch (err) {
+    pesan.textContent = "Gagal: " + err.message;
+  }
+}
+
 function tutupSemuaPanelMenu() {
   const daftarPanel = [
     "panelPergerakan",
