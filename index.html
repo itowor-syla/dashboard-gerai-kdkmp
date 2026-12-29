@@ -1658,6 +1658,73 @@ async function simpanKuotaUreaPenerima() {
   }
 }
 
+// ==========================================
+// SIMPAN KUOTA PHONSKA PENERIMA
+// ==========================================
+async function simpanKuotaPhonskaPenerima() {
+  const token = sessionStorage.getItem("GERAI_TOKEN");
+
+  const data = {
+    idPenerima: document.getElementById("idPenerimaKuotaPhonska").value,
+    kuota: document.getElementById("jumlahKuotaPhonska").value,
+    tanggalMulai: document.getElementById("mulaiKuotaPhonska").value,
+    tanggalAkhir: document.getElementById("akhirKuotaPhonska").value,
+    keterangan: document.getElementById("keteranganKuotaPhonska").value
+  };
+
+  const pesan = document.getElementById("pesanKuotaPhonska");
+
+  if (!token) {
+    alert("Silakan login terlebih dahulu.");
+    return;
+  }
+
+  if (!data.idPenerima) {
+    alert("Pilih penerima terlebih dahulu.");
+    return;
+  }
+
+  if (!data.kuota || Number(data.kuota) <= 0) {
+    alert("Masukkan jumlah kuota Phonska yang valid.");
+    return;
+  }
+
+  if (!data.tanggalMulai || !data.tanggalAkhir) {
+    alert("Tanggal mulai dan tanggal akhir wajib diisi.");
+    return;
+  }
+
+  if (data.tanggalAkhir < data.tanggalMulai) {
+    alert("Tanggal akhir tidak boleh sebelum tanggal mulai.");
+    return;
+  }
+
+  pesan.textContent = "Menyimpan kuota Phonska...";
+
+  try {
+    const hasil = await panggilWorker({
+      action: "ATUR_KUOTA_PHONSKA_PENERIMA",
+      token: token,
+      data: data
+    });
+
+    if (!hasil.berhasil) {
+      throw new Error(hasil.pesan || "Penyimpanan gagal.");
+    }
+
+    pesan.textContent = hasil.pesan;
+    alert(hasil.pesan);
+
+    document.getElementById("jumlahKuotaPhonska").value = "";
+    document.getElementById("mulaiKuotaPhonska").value = "";
+    document.getElementById("akhirKuotaPhonska").value = "";
+    document.getElementById("keteranganKuotaPhonska").value = "";
+
+  } catch (err) {
+    pesan.textContent = "Gagal: " + err.message;
+  }
+}
+
 async function simpanKuotaProgram() {
   const token = sessionStorage.getItem("GERAI_TOKEN");
 
