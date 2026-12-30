@@ -1205,6 +1205,7 @@ function hapusBarangPembelian(index) {
 }
 
 let prosesSimpanPembelianPenerima = false;
+let idPermintaanPembelianAktif = null;
 async function simpanPembelianPenerimaDashboard() {
   const token = sessionStorage.getItem("GERAI_TOKEN");
   const pesan = document.getElementById("pesanPembelianPenerima");
