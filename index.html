@@ -1268,6 +1268,7 @@ async function simpanPembelianPenerimaDashboard() {
   } catch (error) {
     pesan.textContent = error.message || "Pembelian gagal disimpan.";
   } finally {
+    prosesSimpanPembelianPenerima = false;
     tombol.disabled = false;
     tombol.textContent = "SIMPAN PEMBELIAN";
   }
