@@ -1278,10 +1278,14 @@ async function simpanPembelianPenerimaDashboard() {
         : "Pembelian gagal disimpan.");
     }
 
+    // BERSIHKAN ID PERMINTAAN SETELAH BERHASIL
+    sessionStorage.removeItem("ID_PERMINTAAN_PEMBELIAN");
+    idPermintaanPembelianAktif = null;
+    
     pesan.textContent = hasil.pesan || "Pembelian berhasil disimpan.";
     daftarRincianPembelian = [];
     tampilkanRincianPembelian();
-
+    
   } catch (error) {
     pesan.textContent = error.message || "Pembelian gagal disimpan.";
   } finally {
