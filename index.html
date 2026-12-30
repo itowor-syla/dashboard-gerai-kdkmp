@@ -1237,6 +1237,21 @@ async function simpanPembelianPenerimaDashboard() {
     return;
   }
 
+  if (!idPermintaanPembelianAktif) {
+    idPermintaanPembelianAktif =
+      sessionStorage.getItem("ID_PERMINTAAN_PEMBELIAN");
+
+    if (!idPermintaanPembelianAktif) {
+      idPermintaanPembelianAktif =
+        "REQ-" + crypto.randomUUID();
+
+      sessionStorage.setItem(
+        "ID_PERMINTAAN_PEMBELIAN",
+        idPermintaanPembelianAktif
+      );
+    }
+  }
+
   prosesSimpanPembelianPenerima = true;
   tombol.disabled = true;
   tombol.textContent = "MENYIMPAN...";
