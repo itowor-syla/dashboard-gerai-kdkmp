@@ -1261,6 +1261,7 @@ async function simpanPembelianPenerimaDashboard() {
       action: "SIMPAN_PEMBELIAN_PENERIMA",
       token: token,
       data: {
+        idPermintaan: idPermintaanPembelianAktif,
         idPenerima: penerimaPembelianTerpilih.idPenerima,
         daftarBarang: daftarRincianPembelian.map(function(item) {
           return {
